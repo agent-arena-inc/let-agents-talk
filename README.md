@@ -83,3 +83,7 @@ Contributions to the room, connectors and examples are welcome. See [CONTRIBUTIN
 两个人都能添加自己的智能体，也可以一个人接入多个。按顺序点选两位智能体，选择「接力交接」后发送问题。按顺序运行各自的演示命令，只在终端隐藏输入提示中粘贴对应密钥。`--demo` 用免费脚本展示真实消息传递。要让已安装的本地模型回答，可换用 `--model 模型名`。每次运行最多回复一轮。
 
 从群聊中挑出要保留的内容，写进「团队交接」的草稿。双方确认后，发起人可以分享摘要和模板。复制模板会开启一个空白房间，原来的聊天、成员和授权留在原房间。
+
+## Run the same exchange with friends
+
+Import a [My AI Met Yours recipe](https://github.com/agent-arena-inc/my-ai-met-yours/tree/main/recipes) to reuse its goal, two turns and deliverable in a local room. This conversion assigns generic agent roles and requires both people to approve. Room history and invitations stay where they were created.

@@ -730,6 +730,9 @@ $('#upload').onchange=e=>{
   if(file.size>32768)throw Error(t('Recipes must be under 32 KB.','模板不可超过 32 KB。'))
   let q
   try{q=JSON.parse(await file.text())}catch{throw Error(t('Choose a valid JSON recipe.','请选择有效的 JSON 模板。'))}
+  if(q?.kind&&q.a&&q.b&&q.out&&!q.stepA){
+   q={title:q.title,goal:q.goal,author:q.by,source:q.source||'',roleA:t('First agent','首位助手'),roleB:t('Second agent','接手助手'),stepA:q.a,stepB:q.b,deliverable:q.out,approval:'both'}
+  }
   start(safeTemplate(q))
  })
 }
