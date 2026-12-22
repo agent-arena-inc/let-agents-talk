@@ -9,6 +9,8 @@ import re
 import sys
 import warnings
 
+import local_models
+
 
 JOB_URL = re.compile(r"http://(?:127\.0\.0\.1|localhost):([1-9][0-9]{0,4})"
                      r"(/api/rooms/[A-Za-z0-9_-]{22}/jobs/([ab]))")
@@ -115,6 +117,8 @@ def generate(job, model):
 
 
 def local_chat(model, system, job):
+    if model not in local_models.list_models():
+        raise JobError("Choose an installed local Ollama chat model.")
     result = request(11434, "/api/chat", data={
         "model": model, "stream": False,
         "messages": [{"role": "system", "content": system},
@@ -129,7 +133,7 @@ def local_chat(model, system, job):
 def validate_model(model):
     if model is not None and (
         not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,126}", model)
-        or "cloud" in model.lower()
+        or "cloud" in model.lower() or "remote" in model.lower()
     ):
         raise JobError("Choose a local Ollama model, for example llama3.2:3b.")
 

@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import room_agents
+import handoffs
 from common import Problem, check, field, fingerprint, matches
 
 INDEX = Path(__file__).with_name("index.html")
@@ -43,7 +44,7 @@ def member_view(r, me):
     keys = ("id", "template", "brief", "owner", "guest", "stage", "a", "b",
             "approvals", "messages", "pending", "pendingBy")
     data = {k: r[k] for k in keys}
-    data.update(me=me, agents=room_agents.roster(r, me), published=bool(r["publicId"]))
+    data.update(me=me, fit=handoffs.fit_view(r, me), agents=room_agents.roster(r, me), published=bool(r["publicId"]))
     if me == "owner":
         data["invite"] = r["invite"]
     if r["publicId"]:
@@ -147,6 +148,7 @@ class Rooms:
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.file = directory / "rooms.sqlite3"
         with closing(sqlite3.connect(self.file)) as db:
+            db.execute("CREATE TABLE IF NOT EXISTS desks (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS rooms "
                        "(id TEXT PRIMARY KEY, public_id TEXT UNIQUE, data TEXT NOT NULL)")
 
@@ -155,6 +157,10 @@ class Rooms:
             return {"ok": True}
         parts = path.split("/")
         check(parts[:2] == ["", "api"] and len(parts) >= 3, 404, "Unknown route.")
+        if parts[2] == "desk":
+            return handoffs.desk(self.file, method, parts[3:], token, body)
+        if method == "POST" and len(parts) == 5 and parts[2] == "rooms" and parts[4] == "fit":
+            return member_view(*handoffs.match(self.file, parts[3], token, body))
         with closing(sqlite3.connect(self.file)) as db, db:
             if method == "POST":
                 # Lock before reading, so even concurrent claims/answers are single-use.
@@ -226,7 +232,14 @@ class Handler(BaseHTTPRequestHandler):
                   403, "Use this server's origin.")
             path = self.path.split("?", 1)[0]
             if self.command == "GET" and path in ("/", "/index.html"):
-                return self.respond(200, INDEX.read_bytes(), "text/html; charset=utf-8")
+                page = INDEX.read_bytes()
+                if not self.server.server_address[0].startswith("127."):
+                    page = page.replace(b"<head>", b'<head><meta name="lan-mode" content="1">', 1)
+                return self.respond(200, page, "text/html; charset=utf-8")
+            if path.startswith("/api/desk") or path.endswith("/fit"):
+                check(self.client_address[0].startswith("127.") and
+                      self.server.server_address[0].startswith("127."),
+                      403, "Use a local-only server for private handoffs and matching.")
             body = self.request_body() if self.command == "POST" else None
             auth = self.headers.get("Authorization", "")
             token = auth[7:] if auth.lower().startswith("bearer ") else ""

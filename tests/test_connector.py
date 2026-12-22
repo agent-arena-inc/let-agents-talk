@@ -36,6 +36,10 @@ class ConnectorTests(unittest.TestCase):
         env = patch.dict(os.environ, {"DOIT_JOB_TOKEN": TOKEN})
         env.start()
         self.addCleanup(env.stop)
+        model_list = patch.object(connector.local_models, "list_models",
+                                  return_value=["local", "llama3.2:3b"])
+        model_list.start()
+        self.addCleanup(model_list.stop)
         transport = patch.object(connector.http.client, "HTTPConnection")
         self.conn = transport.start()
         self.addCleanup(transport.stop)
@@ -105,6 +109,11 @@ class ConnectorTests(unittest.TestCase):
                      [BASE + "a", "--model", "example:cloud"]):
             self.assertEqual(self.invoke(args), 1)
         self.conn.assert_not_called()
+
+    def test_unlisted_model_never_receives_the_draft(self):
+        self.assertEqual(self.invoke([BASE + "a", "--model", "uninstalled"],
+                                     reply(assignment("a"))), 1)
+        self.assertEqual(len(self.calls), 1)
 
     def test_no_submit_on_redirect_or_wrong_slot(self):
         for response in (reply({"error": TOKEN}, 302), reply(assignment("b")), reply({})):

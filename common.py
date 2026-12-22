@@ -23,7 +23,7 @@ def field(obj, key, limit=4000, optional=False):
         value.encode("utf-8")
     except UnicodeError:
         raise Problem(400, f"Invalid text in {key}.")
-    check(not re.search(r"lat_[A-Za-z0-9_-]{43}", value), 400,
+    check(not re.search(r"lat_[A-Za-z0-9_-]{43}|desk_[0-9a-f]{64}", value), 400,
           "Remove local agent credentials from shared text.")
     value = value.strip()
     check(value or optional, 400, f"Please fill in {key}.")

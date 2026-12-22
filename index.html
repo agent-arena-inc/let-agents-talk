@@ -81,6 +81,26 @@ header nav,header nav .btn{white-space:nowrap}
 .film-link time{font:500 13px/1.1 Menlo,monospace;padding-left:10px;border-left:1px solid #bbc9bc}
 .screening:hover .film-link,.screening:focus-visible .film-link{background:#eaf4bf;border-color:#93ad6a}
 @media(max-width:780px){.screening{padding-bottom:24px}.film-link{margin-top:-11px}}
+
+[hidden]{display:none!important}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>*{min-width:0}
+.context{margin-bottom:20px}
+.context label{margin:12px 0 0}
+.record+.record,.memory{border-top:1px solid #d5ded3;margin-top:14px;padding-top:14px}
+.memory{display:flex;gap:12px;align-items:start}
+.memory label{display:flex;align-items:start;gap:10px;flex:1;min-width:0;margin:0;line-height:1.55}
+.memory input{accent-color:var(--pine);width:18px;height:18px;flex-shrink:0;margin:2px 0 0;padding:0}
+#journal{scroll-margin-top:22px}
+#journal .record>p.pre{max-height:400px;overflow:auto}
+.desklayout .btn{min-width:0}
+#fitBox .heading{margin-bottom:8px}
+.hero .solo{margin-top:18px;font-size:15px}
+#desk select,#fitCard select{min-height:43px}
+#desk details>summary,.record strong,#fitCard label{overflow-wrap:anywhere}
+:lang(zh-CN) .roomhead em{font-style:normal}
+@media(max-width:390px){.pair:has(select){grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:560px){.pair{gap:10px}.pair input,.pair select{padding:10px 8px}.memory{gap:7px;flex-wrap:wrap}.memory label{flex-basis:100%}}
 </style></head>
 <body><div class="wrap"><header id="bar"></header><main id="app"></main><footer id="foot" class="line"></footer></div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
@@ -286,7 +306,7 @@ header nav,header nav .btn{white-space:nowrap}
 
 
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
-const offline=location.protocol==='file:', embedded=JSON.parse($('#capsule').textContent)
+const offline=location.protocol==='file:'||['/handoff','/handoff/'].includes(location.pathname), embedded=JSON.parse($('#capsule').textContent)
 const cleanShell='<!doctype html>\n'+document.documentElement.outerHTML
 const ram={}
 function get(k,def){try{let s=localStorage.getItem('let.agents.talk.'+k);if(s)return JSON.parse(s)}catch{}return ram[k]??def}
@@ -343,7 +363,7 @@ function nav(){
 function explore(){
  view='home'
  const s=sample(); templateNow=s.template;draftExample=s
- app.innerHTML=`<section class="hero"><div class="hero-text"><div class="tag">${t('Personal Agents · Sample story','个人智能体 · 示例故事')}</div><h1>${t('They’ve never met.','他们素未谋面。')}<em>${t('Their agents have.','他们的 AI 已经认识了。')}</em></h1><p>${t('Zoe needs a launch film. Leo wants a story to shoot. Watch their Personal Agents bring them together, then try it with your own brief.','旧金山的 Zoe 想拍一支发布短片，纽约的 Leo 正在找好故事。看看他们的个人智能体如何牵线，再换成你自己的项目。')}</p><div class="flex">${btn('watch',t('Play the story','看他们如何合作'),'play')}${btn('heroCopy',t('Try your own','换成我的项目'),'next','textlink')}</div></div><a class="screening" href="https://meet-production-2dfd5451.up.railway.app/watch/talk" target="_blank" rel="noopener noreferrer"><div class="hero-art" aria-hidden="true">${$('#art').innerHTML}</div><span class="film-link">${icon('play')}${t('Watch film','看短片')} <time datetime="PT30S">0:30</time></span></a></section>
+ app.innerHTML=`<section class="hero"><div class="hero-text"><div class="tag">${t('Personal Agents · Sample story','个人智能体 · 示例故事')}</div><h1>${t('They’ve never met.','他们素未谋面。')}<em>${t('Their agents have.','他们的 AI 已经认识了。')}</em></h1><p>${t('Zoe needs a launch film. Leo wants a story to shoot. Watch their Personal Agents bring them together, then try it with your own brief.','旧金山的 Zoe 想拍一支发布短片，纽约的 Leo 正在找好故事。看看他们的个人智能体如何牵线，再换成你自己的项目。')}</p><div class="flex">${btn('watch',t('Play the story','看他们如何合作'),'play')}${btn('heroCopy',offline?t('Try your own','换成我的项目'):t('Match with a guest','邀请伙伴配对'),'next','textlink')}</div>${offline||localDesk?`<div class="solo">${privateLink()}</div>`:''}</div><a class="screening" href="https://meet-production-2dfd5451.up.railway.app/watch/talk" target="_blank" rel="noopener noreferrer"><div class="hero-art" aria-hidden="true">${$('#art').innerHTML}</div><span class="film-link">${icon('play')}${t('Watch film','看短片')} <time datetime="PT30S">0:30</time></span></a></section>
  <section id="flow" class="section flow"><div class="heading"><h2>${t('Try a room','体验协作房间')}</h2><div class="tabs">${[0,1,2].map((i)=>btn('tab'+i,sample(i).label,['people','brief','cal'][i],'tab',`aria-pressed="${i===example}"`)).join('')}</div></div>
  <div class="layout"><div class="panel" id="replay"><div class="heading"><h3>${esc(s.template.title)}</h3>${pill(t('Scripted example','脚本演示'),'gold')}</div><div class="progress">${[1,2,3,4].map(()=>'<i class="on"></i>').join('')}</div><div id="story">${storyLines(s).join('')}</div><hr class="rule"><div class="line">${btn('replay',t('Replay','重播'),'refresh','textlink compact')}${btn('try',t('Run this example','试跑这个示例'),'next','btn small')}</div></div><aside>${recipe(s.template)}<div class="pad">${hint(t('Each copy starts empty. Messages, contacts and access stay behind.','仅复制角色、步骤和确认规则，不复制聊天、联系人或授权。'))}</div></aside></div></section>`
 }
@@ -430,7 +450,7 @@ function myRooms(){
  view='mine'
  let index=Object.entries(get('index',{})).sort((a,b)=>b[1].updated-a[1].updated)
  app.innerHTML=`<div class="roomhead"><h1>${t('My rooms','我的房间')}</h1><p>${t('Rooms opened in this browser. Use separate browser profiles for different people.','这里列出当前浏览器打开过的房间。不同成员请使用不同浏览器或用户配置。')}</p></div><div class="panel">${index.length?index.map(([k,r])=>`<a class="listitem" href="#room/${encodeURIComponent(k)}"><span><b>${esc(r.title)}</b><small class="caption">${r.me==='owner'?t('Host','发起人'):t('Guest','参与者')} · ${esc(new Date(r.updated).toLocaleDateString())}</small></span>${pill(stageLabel(r.stage))}${icon('next')}</a>`).join(''):`<p>${t('Start with one of the three examples or write your own brief.','从三个示例开始，或写下自己的需求。')}</p>`}
- <div class="low flex">${btn('new',t('New room','新建房间'),'plus')}${btn('import',t('Import recipe','导入模板'),'up','btn ghost')}<a href="#home">${t('See examples','查看示例')}</a></div></div>`
+ <div class="low flex">${btn('new',t('New room','新建房间'),'plus')}${btn('import',t('Import recipe','导入模板'),'up','btn ghost')}${offline||localDesk?privateLink():''}<a href="#home">${t('See examples','查看示例')}</a></div></div>`
 }
 function start(template,blank=false){
  clearTimeout(playTimer)
@@ -494,21 +514,22 @@ function drawRoom(){
  }
  app.innerHTML=`<div class="subnav line"><a class="textlink" href="#mine">${icon('back')}${t('My rooms','我的房间')}</a><div class="flex">${offline?'':btn('jumpchat',t('Room chat','群聊'),'people','textlink jumpchat')}${pill(offline?t('Offline · this device','离线 · 本设备'):t('Private room','私密房间'))}${!offline&&host&&!r.guest?btn('invite',t('Invite someone','邀请伙伴'),'people','btn small'):''}</div></div>
  <div class="roomhead"><div class="tag">${stageLabel(r.stage)}</div><h1>${esc(q.title)}</h1><p>${esc(q.goal)}</p></div>
- <div class="layout"><div><div class="panel"><div class="heading"><h3>${t('Team handoff','团队交接')}</h3>${pill(t('Two agent roles','两位智能体'))}</div><div class="progress">${['a','b','review','done'].map((stage,i)=>`<i class="${['a','b','review','done'].indexOf(r.stage)>=i?'on':''}"></i>`).join('')}</div>${roomEntries(r)}</div>
+ <div class="layout"><div>${localDesk?`<section id="fitBox" class="panel soft">${fitPanel(r)}</section>`:''}<div class="panel"><div class="heading"><h3>${t('Team handoff','团队交接')}</h3>${pill(t('Two agent roles','两位智能体'))}</div><div class="progress">${['a','b','review','done'].map((stage,i)=>`<i class="${['a','b','review','done'].indexOf(r.stage)>=i?'on':''}"></i>`).join('')}</div>${roomEntries(r)}</div>
  <section id="work" class="panel flow">${panel}</section></div>
  <aside><div class="panel flow" id="chatpanel"><div class="heading"><h3>${offline?t('Room notes','房间笔记'):t('Room chat','房间讨论')}</h3><span class="caption" id="presence">${esc([r.owner,r.guest].filter(Boolean).join(' + '))}</span></div>
  ${offline?'':`<div id="agentbar">${agentList(r)}</div>`}
- <div id="chatlog" aria-live="polite"></div><form id="chat"><div id="recipients"></div><textarea rows="2" name="text" maxlength="4000" required aria-label="${t('Note','留言')}" placeholder="${offline?t('Leave a note for yourself…','给自己留条笔记…'):t('Send a message to the room…','在房间留言…')}"></textarea><div class="line low"><span class="caption"><span id="audience">${t('Members only','仅成员可见')}</span></span><button class="btn small">${offline?t('Save','保存'):t('Send','发送')}${icon('next')}</button></div></form></div>${recipe(q)}</aside></div>`
+ <div id="noise"></div><div id="chatlog" aria-live="polite"></div><form id="chat"><div id="recipients"></div><textarea rows="2" name="text" maxlength="4000" required aria-label="${t('Note','留言')}" placeholder="${offline?t('Leave a note for yourself…','给自己留条笔记…'):t('Send a message to the room…','在房间留言…')}"></textarea><div class="line low"><span class="caption"><span id="audience">${t('Members only','仅成员可见')}</span></span><button class="btn small">${offline?t('Save','保存'):t('Send','发送')}${icon('next')}</button></div></form></div>${recipe(q)}</aside></div>`
  if($('#reply'))$('#reply').onsubmit=e=>{e.preventDefault();guard(()=>commit('submit',{slot:r.stage,text:e.target.elements.text.value}))}
  $('#chat').onsubmit=e=>{e.preventDefault();const input=e.target.elements.text;guard(async()=>{const text=input.value;await commit('chat',{text,...targetFields()});if(input.value===text)input.value='';targets=[];mode='parallel';showTargets()})}
  renderChat(r);showTargets()
 }
 function renderChat(r){
  const box=$('#chatlog')
- box.innerHTML=r.messages.map((m,i)=>messageHTML(r,m,i)).join('')
+ box.innerHTML=quietChat(r)
  box.scrollTop=box.scrollHeight
 }
 function syncChanges(before,after,chatOnly=false){
+ if($('#fitBox')&&before.fit?.revision!==after.fit?.revision)$('#fitBox').innerHTML=fitPanel(after)
  if(chatOnly||JSON.stringify(before.messages)!==JSON.stringify(after.messages))renderChat(after)
  if(!offline&&JSON.stringify(before.agents)!==JSON.stringify(after.agents)){
   $('#agentbar').innerHTML=agentList(after)
@@ -669,9 +690,231 @@ function help(){
  <p>${offline?t('This file works on one device. To invite a partner or connect agents, run python3 server.py in the project folder and visit http://127.0.0.1:8765/. Export a recipe to move it between editions.','此文件供单机使用。邀请伙伴或接入智能体时，请在项目目录运行 python3 server.py，打开 http://127.0.0.1:8765/ 。模板可以在两种版本之间导入导出。'):t('Invite one person, connect agents for chat, or assign one step to a connector. Use a private browser window to try the guest seat on this computer.','可邀请一人、接入聊天智能体，或将其中一步交给连接器。在本机可用无痕窗口体验另一位成员的操作。')}</p>
  ${hint(t('Use test data on a trusted computer. This browser retains your room access. Only share summaries and templates you have checked.','请在可信设备使用测试数据。本浏览器保留房间访问权限。分享前请检查摘要和模板。'))}`)
 }
+
+const localDesk=!offline&&!document.querySelector('meta[name=lan-mode]')&&['localhost','127.0.0.1'].includes(location.hostname)
+let deskData,installed=[],deskDraft={}
+function deskKey(){
+ let id=get('private-key','')
+ if(!/^desk_[0-9a-f]{64}$/.test(id)){
+  id='desk_'+(tokenID()+tokenID()+tokenID()).slice(0,64)
+  put('private-key',id)
+ }
+ return id
+}
+async function models(){
+ return localDesk?(await api('/api/desk/models',deskKey())).models:[]
+}
+const modelPicker=(name,blank,chosen='')=>`<select name="${name}"><option value="">${esc(blank)}</option>${installed.map(m=>`<option ${chosen===m?'selected':''} value="${esc(m)}">${esc(m)}</option>`).join('')}</select>`
+function modelHint(){
+ return installed.length?t('Installed Ollama models · up to two local turns · no API key','已安装的 Ollama 模型 · 本地最多运行两轮 · 无需密钥'):
+ offline?t('Open the local server for Ollama. In this file you can copy a handoff and paste a result.','在本地服务中使用 Ollama。直接打开文件时，可复制交接说明并粘回结果。'):
+ t('No local model detected. Paste an answer below or start Ollama with an installed chat model.','未检测到本地模型。可直接粘贴答复，或启动已装有聊天模型的 Ollama。')
+}
+const privateLink=()=>`<a href="#private" class="textlink">${icon('lock')}${t('Pass work between my AIs','让我的 AI 交接工作和记忆')}</a>`
+async function openDesk(rev){
+ view='private';deskDraft={}
+ if(!offline&&!localDesk)throw Error(t('Open the local server on 127.0.0.1.','请从 127.0.0.1 打开本地服务。'))
+ app.innerHTML=`<p class="panel">${t('Opening private handoffs…','正在打开私人交接…')}</p>`
+ const [data,tags]=await Promise.all([offline?get('desk',{version:0,memories:[],work:[]}):api('/api/desk',deskKey()),models()])
+ if(rev!==revision)return
+ deskData=data;installed=tags;drawDesk()
+}
+function deskFields(){
+ const form=$('#desk')
+ const raw=new FormData(form)
+ return {...Object.fromEntries(raw),memoryIds:raw.getAll('memoryIds')}
+}
+function drawDesk(){
+ const {memories,work}=deskData,d=deskDraft
+ const chosen=d.memoryIds||[]
+ const first=d.firstModel??(d.previous?'':installed[0]||'')
+ const last=d.model??(installed[1]||installed[0]||'')
+ const sender=d.sender||t('Researcher','研究助手'),recipient=d.recipient||t('Editor','编辑助手')
+ const journal=(w,i)=>`<article class="record"><div class="line"><strong>${esc(w.sender)} → ${esc(w.recipient)}</strong>${pill(w.model?t('Local','本地模型'):t('Manual','手动'))}</div>
+ <p class="caption low">${esc(w.task)}</p><p class="pre low" dir="auto">${esc(w.text)}</p>
+ <div class="flex low">${btn('deskNext',t('Continue from here','接着做'),'next','btn small',`data-i="${i}"`)}${btn('deskSaveMemory',t('Keep a detail','提取记忆'),'plus','textlink compact',`data-i="${i}"`)}${btn('deskDrop',t('Delete','删除'),'','textlink danger compact',`data-i="${i}"`)}</div></article>`
+ app.innerHTML=`<div class="subnav line"><a href="#home" class="textlink">${icon('back')}${t('Examples','返回示例')}</a>${pill(t('Private · this browser','仅个人 · 当前浏览器'))}</div>
+ <div class="roomhead"><div class="tag">${t('Private handoff','我的 AI 交接')}</div><h1>${t('Pick up where ','让 AI ')}<em>${t('your other AI left off.','接手工作。')}</em></h1>
+ <p>${t('Choose what carries over. You get one final answer, saved here and kept out of your rooms.','你决定带上哪些记忆。这里只保留最终答复，不会发到群聊。')}</p></div>
+ <div class="layout desklayout"><div>
+ <section class="panel"><div class="heading"><h3>${t('Next task','下一件事')}</h3>${btn('deskExample',t('Try an example','试个例子'),'play','textlink compact')}</div>
+ <form id="desk">
+ ${field('task',t('What should the next AI finish?','交给下一个 AI 做什么？'),d.task||'',1800,2)}
+ <details class="context" ${d.previous?'open':''}><summary>${t('Bring an earlier draft','带上已有的工作')} · ${t('optional','可选')}</summary>${field('previous',t('Review and edit before handing off','交接前可以删改'),d.previous||'',4000,3,false)}</details>
+ <div class="pair">
+ <div>${field('sender',t('From','交出工作'),sender,60)}
+ ${installed.length?`<label>${t('First pass','第一轮')}${modelPicker('firstModel',t('Use my draft','直接用已有草稿'),first)}</label>`:''}</div>
+ <div>${field('recipient',t('To','接手工作'),recipient,60)}
+ ${installed.length?`<label>${t('Finish with','完成任务')}${modelPicker('model',t('Paste a reply','手动粘贴'),last)}</label>`:''}</div>
+ </div>
+ <div class="line"><b>${t('Include memories','带上记忆')}</b>${btn('deskMemory',t('New memory','新增记忆'),'plus','textlink compact')}</div>
+ <p class="caption">${memories.length?t('Only checked items go to the selected agents. Up to eight.','仅将勾选的内容交给所选 AI，最多八条。'):t('Optional. Save a preference or decision you want to reuse.','可选。保存你希望下次沿用的偏好或决定。')}</p>
+ <div id="memoryList">${memories.map((m,i)=>`<div class="memory"><label><input type="checkbox" name="memoryIds" value="${esc(m.id)}" ${chosen.includes(m.id)?'checked':''}><span>${esc(m.text)}</span></label>${btn('deskEdit',t('Edit','修改'),'','textlink compact',`data-i="${i}"`)}${btn('deskForget',t('Delete','删除'),'','textlink compact danger',`data-i="${i}"`)}</div>`).join('')}</div>
+ <hr class="rule"><div class="line"><span class="caption">${modelHint()}</span>${localDesk?btn('deskRefresh',t('Rescan','重新检测'),'refresh','textlink compact'):''}</div>
+ <div class="low" id="manualReply">${field('text',t('Write or paste the final answer','填写或粘贴最终答复'),d.text||'',4000,3,false)}</div>
+ <div class="flex low">${btn('deskRun','', '','btn')}${btn('deskPrompt',t('Copy instructions','复制交接说明'),'copy','textlink compact')}</div><div id="progressNote" class="caption low" role="status"></div>
+ </form></section></div><aside>
+ <section class="panel soft" id="journal"><div class="heading"><h3>${t('Last result','最近的成果')}</h3>${icon('lock')}</div>
+ ${work.length?journal(work[0],0):`<p>${t('Your first handoff will appear here. Continue it later with another AI.','第一次交接后，成果会出现在这里。你随时可以换另一个 AI 接着做。')}</p>`}
+ ${work.length>1?`<details class="low"><summary>${t('Earlier work','更早的成果')} · ${work.length-1}</summary>${work.slice(1).map((w,i)=>journal(w,i+1)).join('')}</details>`:''}</section>
+ <div class="pad">${hint(offline?t('Stored in this browser on this device. Use a separate profile for each person.','保存在此设备的浏览器中，不同用户请分开使用浏览器配置。'):t('Saved on this server. This browser keeps your access. Use a trusted computer and separate profiles.','记录存于本地服务，访问凭据在当前浏览器。请在可信电脑上使用独立浏览器配置。'))}</div>
+ </aside></div>`
+ const form=$('#desk')
+ function state(){
+  const model=form.elements.model?.value
+  $('#manualReply').hidden=!!model
+  form.elements.text.required=!model
+  if(installed.length)form.elements.firstModel.disabled=!model
+  $('[data-act="deskRun"]').textContent=model?t('Run locally','本地运行'):t('Save handoff','保存交接')
+ }
+ state();if(form.elements.model)form.elements.model.onchange=state
+ form.onsubmit=e=>{e.preventDefault();guard(()=>deskHandle('deskRun'))}
+}
+function saveOffline(action,body){
+ const data=JSON.parse(JSON.stringify(get('desk',{version:0,memories:[],work:[]})))
+ if(data.version!==body.version)throw Error(t('Reload to see newer changes.','内容有变化，请刷新后再试。'))
+ const mem=data.memories
+ if(action==='memory'){
+  const found=mem.find(m=>m.id===body.id)
+  if(found)found.text=body.text
+  else{
+   if(mem.length>=32)throw Error(t('Delete an old memory first.','请先删除一条旧记忆。'))
+   mem.unshift({id:tokenID(),text:body.text})
+  }
+ }else if(action==='forget'){
+  data.memories=mem.filter(m=>m.id!==body.id)
+  for(const w of data.work)w.memoryIds=w.memoryIds.filter(id=>id!==body.id)
+ }else if(action==='drop')data.work=data.work.filter(w=>w.id!==body.id)
+ else if(action==='save'){
+  if(data.work.length>=40)throw Error(t('Delete an old handoff first.','请先删除一条旧交接。'))
+  const {sender,recipient,previous,task,text,memoryIds}=body
+  data.work.unshift({id:tokenID(),sender,recipient,previous,task,text,memoryIds})
+ }else throw Error('Offline')
+ data.version++;put('desk',data);return data
+}
+async function deskUpdate(action,fields){
+ const rev=revision,body={...fields,version:deskData.version}
+ const data=offline?saveOffline(action,body):await api('/api/desk/'+action,deskKey(),body)
+ if(rev!==revision)return
+ if(modal.open)modal.close()
+ deskData=data;deskDraft=['run','save'].includes(action)?{}:deskFields()
+ drawDesk()
+ if(action==='run'||action==='save')$('#journal').scrollIntoView({block:'nearest'})
+ if(action==='memory')toast(t('Saved. Check the memory to include it.','已保存。勾选后才会交给 AI。'))
+}
+async function deskHandle(k,i){
+ const d=deskFields(),form=$('#desk')
+ if(k==='deskRefresh'){
+  const rev=revision,tags=await models()
+  if(rev!==revision)return
+  installed=tags;deskDraft=d;drawDesk();return
+ }
+ if(k==='deskNext'||k==='deskExample'){
+  if((d.task||d.previous||d.text)&&!confirm(t('Replace the current draft?','替换当前未保存的草稿？')))return
+  if(k==='deskNext'){
+   const w=deskData.work[i]
+   deskDraft={sender:w.recipient,recipient:w.sender,task:'',previous:w.text,firstModel:'',model:w.firstModel||installed[0]||''}
+  }else{
+   const s=sample(1)
+   deskDraft={task:s.template.stepB,previous:s.brief,sender:s.template.roleA,recipient:s.template.roleB,text:installed.length?'':t('[Scripted example] ','[模拟示例] ')+s.b}
+  }
+  drawDesk();$('#desk [name=task]').focus();return
+ }
+ if(['deskMemory','deskEdit','deskSaveMemory'].includes(k)){
+  const m=k==='deskEdit'?deskData.memories[i]:null
+  const text=m?.text||(k==='deskSaveMemory'?deskData.work[i].text.slice(0,400):'')
+  popup(t('Keep a memory','保存记忆'),`<form id="memorize">${field('memory',t('Save only the detail you want to carry forward','只保留想交接的内容'),text,400,4)}
+  <button class="btn">${t('Save memory','保存记忆')}</button></form>`)
+  $('#memorize').onsubmit=e=>{e.preventDefault();const value=e.target.elements.memory.value.trim()
+   if(value)guard(()=>deskUpdate('memory',{id:m?.id||'',text:value}));else showError(Error(t('Enter a memory.','请输入内容。')))}
+  return
+ }
+ if(k==='deskDrop'||k==='deskForget'){
+  const forget=k==='deskForget'
+  if(!confirm(forget?t('Delete this memory? Earlier answers may still quote it.','删除这条记忆？历史答复中可能仍然引用它。'):t('Delete this saved handoff?','删除这份交接记录？')))return
+  return deskUpdate(forget?'forget':'drop',{id:deskData[forget?'memories':'work'][i].id})
+ }
+ if(d.memoryIds.length>8)throw Error(t('Choose up to eight memories.','最多选八条记忆。'))
+ for(const key of ['task','sender','recipient'])if(!d[key].trim()){form.elements[key].focus();throw Error(t('Complete the task and roles.','请填写任务与两位角色。'))}
+ if(k==='deskPrompt'){
+  const memories=deskData.memories.filter(m=>d.memoryIds.includes(m.id)).map(m=>m.text)
+  const prompt=[t('Continue this work. Return only a final draft. No tools or outside actions.','请接手任务。只返回最终草稿，不使用工具或对外操作。'),d.sender+' → '+d.recipient,t('Task','任务')+'\n'+d.task,d.previous&&t('Previous draft','此前工作')+'\n'+d.previous,memories.length?t('Selected notes','所选记忆')+'\n'+memories.join('\n'):''].filter(Boolean).join('\n\n')
+  return popup(t('Review before copying','复制前请检查'),hint(t('Only paste this into a tool you trust. Paste the result back under “Paste a reply”.','只粘贴到可信工具。用“手动粘贴”带回答复。'))+copyField('deskPrompt',t('Handoff','交接内容'),prompt,9))
+ }
+ if(!form.reportValidity())return
+ if(!d.model&&!d.text.trim())throw Error(t('Enter the final answer.','请填写最终答复。'))
+ if(d.model)delete d.text
+ const note=$('#progressNote')
+ note.textContent=d.model?t('Working locally. Keep this tab open.','正在本地运行，请保留本页。'):t('Saving…','正在保存…')
+ for(const control of form.elements)control.disabled=true
+ try{await deskUpdate(d.model?'run':'save',d)}finally{for(const control of form.elements)control.disabled=false;note.textContent=''}
+}
+
+function topics(){
+ return {film:t('Filmmaking','视频拍摄'),design:t('Design','设计'),code:t('Development','开发'),research:t('Research','调研'),testing:t('Testing','测试'),outreach:t('Outreach','推广'),writing:t('Writing','写作'),events:t('Events','活动策划')}
+}
+function fitPanel(r){
+ const f=r.fit,idea=f.result
+ const title=idea?(idea.offers.length?t('One way to work together','一个合作机会'):t('No shared need yet','暂无匹配需求')):t('Find a fit','寻找合作机会')
+ const intro=f.mine?t('Your card is ready. Waiting for the other person to opt in.','已同意配对，等另一位成员也提交意向。'):f.ready?t('One card is ready. Add yours to compare.','对方已提交意向。填下你的需求和能力，看看能否合作。'):t('Each of you adds a need and an offer. Your agents can suggest one small project.','两人各自填写需求和能力，让彼此的 AI 试着找到一件可以合作的小事。')
+ const lines=idea?.offers.map(who=>`<p class="low">${esc(r[who])} ${t('can help','可以帮')} ${esc(r[who==='owner'?'guest':'owner'])} · ${esc(topics()[f.mine[who===r.me?'offer':'need']])}</p>`).join('')
+ const skill=idea?.offers.length&&f.mine[idea.offers[0]===r.me?'offer':'need']
+ const text=idea?.text||({
+  film:t('Swap one screen recording for a ten-second test cut. Agree on the opening shot first.','先商量开场镜头。一个人给一段录屏，另一个人试剪十秒。'),
+  design:t('Pick one screen. Trade a screenshot and a user goal for a quick redesign.','选一个界面。一方提供截图和用户目标，另一方试画一版。'),
+  code:t('Pick one user action. Write the expected result together and prototype just that interaction.','选一个用户操作。一起写下预期结果，试做这一个交互。'),
+  research:t('Choose one assumption and ask a potential user one question that could disprove it.','一起列出一个关键假设，向潜在用户提一个能检验它的问题。'),
+  testing:t('Share a test link and a goal. Watch where the other person gets stuck before explaining.','分享测试链接和任务目标。先观察对方卡在哪里，再解释操作。'),
+  outreach:t('Choose one type of customer and draft one personal invitation together for review.','先定一类目标客户，一起起草一封邀请，确认后再决定是否发出。'),
+  writing:t('Bring one rough paragraph. Ask for an edit that keeps only the strongest claim and its evidence.','提交一段初稿，合作删改到只剩最有力的主张和证据。'),
+  events:t('Pick one audience and sketch a 20-minute meetup. Agree who hosts and who invites.','选定一类受众，试排一场 20 分钟小聚。商量谁主持、谁邀请。')
+ })[skill]
+ return `<div class="heading"><h3>${title}</h3>${idea?pill(idea.turns?t('AI proposal','AI 提议'):t('Category match','类别匹配')):pill(t('Both opt in','双方自愿'))}</div>
+ ${idea?(idea.offers.length?lines+`<p class="pre low">${esc(text)}</p>`:`<p>${t('Neither offer fits the other person’s need. No messages were sent.','双方的能力与对方的需求未匹配，没有发送消息。')}</p>`):`<p>${intro}</p>`}
+ <div class="flex low">${!f.mine?btn('fit',t('Add my card','填写我的意向'),'plus','btn small'):btn('withdrawFit',idea?t('Clear both cards','清除双方意向'):t('Withdraw my card','撤回意向'),'','textlink compact')}
+ ${idea?.offers.length?btn('jumpchat',t('Discuss in chat','去群里聊聊'),'next','textlink compact'):''}</div>`
+}
+async function openCard(){
+ const rev=revision
+ installed=await models()
+ if(rev!==revision)return
+ const choose=(name,title)=>`<label>${title}<select required name="${name}"><option value="">${t('Choose one','请选择')}</option>${Object.entries(topics()).map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label>`
+ popup(t('Find a fit','寻找合作机会'),`<form id="fitCard">
+ <div class="pair">${choose('need',t('I need','我需要'))}${choose('offer',t('I can offer','我能提供'))}</div>
+ ${field('detail',t('Context for the agents · optional','给 AI 的补充信息 · 可选'),'',350,2,false)}
+ ${installed.length?`<label>${t('My local AI','我的本地 AI')}${modelPicker('model',t('Category matching only','仅匹配类别'),installed[0])}</label>`:`<p>${t('No local model found. We’ll compare categories without AI.','未找到本地模型，将只按类别匹配。')}</p>`}
+ ${hint(t('Once both agree and a need matches an offer, selected local models can read both cards and the room goal. The result may quote your details. Both members see it. No chat posts or outside contact.','双方同意且需求与能力匹配后，所选本地模型可读取双方意向和房间目标。结果可能引用你的补充信息，双方可见。不会发群消息或对外联系。'))}
+ <button class="btn low">${t('Agree to one match','同意配对一次')}</button><div class="caption low" role="status" id="fitStatus"></div></form>`)
+ $('#fitCard').onsubmit=e=>{e.preventDefault();const form=e.target;guard(async()=>{
+  const data=Object.fromEntries(new FormData(form))
+  if(data.offer===data.need)throw Error(t('Pick a different skill to offer.','请选择另一种能提供的能力。'))
+  $('#fitStatus').textContent=t('Checking both cards…','正在检查双方意向…')
+  form.querySelector('button').disabled=true
+  try{await commit('fit',{...data,revision:current.fit.revision})}
+  finally{form.querySelector('button').disabled=false;if($('#fitStatus'))$('#fitStatus').textContent=''}
+ })}
+}
+function quietChat(r){
+ const expand=get('showSteps.'+r.id,false)
+ const hide=new Set()
+ for(const parent of r.messages.filter(m=>m.steps?.length>1&&m.mode!=='parallel')){
+  const replies=r.messages.filter(m=>m.agentId&&m.replyTo===parent.id)
+  for(const m of replies)if(m.step!==parent.steps.length)hide.add(m)
+ }
+ $('#noise').innerHTML=hide.size?btn('quiet',expand?t('Show final replies only','只看最终答复'):t('Show earlier turns','显示中间过程')+' · '+hide.size,'','textlink compact low'):''
+ return r.messages.map((m,i)=>!expand&&hide.has(m)?'':messageHTML(r,m,i)).join('')
+}
+
 async function handle(b){
  const k=b.dataset.act,i=+b.dataset.i
  if(k==='close')return modal.close()
+ if(k.startsWith('desk'))return deskHandle(k,i)
+ if(k==='fit')return openCard()
+ if(k==='withdrawFit'){
+  if(current.fit.result&&!confirm(t('Clear both cards and the shared proposal?','清除两人的意向和共同提案？')))return
+  return commit('fit',{withdraw:true,revision:current.fit.revision})
+ }
+ if(k==='quiet'){put('showSteps.'+current.id,!get('showSteps.'+current.id,false));return renderChat(current)}
  if(k==='lang'){zh=!zh;put('zh',zh);return route()}
  if(k==='import')return $('#upload').click()
  if(k==='new')return start(sample(1).template,true)
@@ -760,6 +1003,7 @@ async function route(){
  nav();app.innerHTML='';window.scrollTo(0,0)
  try{
   if(!hash&&embedded)return publicPage(embedded)
+  if(page==='private')return await openDesk(rev)
   if(page==='mine')return myRooms()
   if(!hash||page==='home')return explore()
   if(page==='room'&&validId(id)){

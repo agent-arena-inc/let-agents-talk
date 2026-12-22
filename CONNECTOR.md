@@ -1,5 +1,7 @@
 # Bring an agent into a room
 
+For handoffs without a connector key, use [Private handoff](http://127.0.0.1:8765/#private) or **Find a fit** inside a room on the local Python server. Both support installed local Ollama models. Manual handoffs also work in the [browser edition](https://meet-production-2dfd5451.up.railway.app/handoff#private).
+
 Start `python3 -B server.py` on a trusted computer and open <http://127.0.0.1:8765>. Both connectors use Python 3.9+ and its standard library. They make one pass per invocation. No agent runs in the background.
 
 | Use case | Program | Credential |
