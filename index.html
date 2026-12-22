@@ -72,6 +72,15 @@ header nav,header nav .btn{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#story.playing .entry{animation:none}}
 @media(max-width:780px){.jumpchat{display:inline-flex}}
 @media(min-width:781px){.jumpchat{display:none}}
+
+.screening{display:flex;flex-direction:column;align-items:center;min-width:0;justify-content:center;width:100%;color:var(--pine);text-decoration:none;padding-bottom:15px}
+.screening:hover{text-decoration:none}
+.screening>div{width:100%}
+.film-link{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:600 14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#fffef9;border:1px solid #b4c7ad;border-radius:35px;padding:10px 17px;transition:background .15s ease;color:var(--pine);margin-top:-6px}
+.film-link .ico{width:17px;height:17px}
+.film-link time{font:500 13px/1.1 Menlo,monospace;padding-left:10px;border-left:1px solid #bbc9bc}
+.screening:hover .film-link,.screening:focus-visible .film-link{background:#eaf4bf;border-color:#93ad6a}
+@media(max-width:780px){.screening{padding-bottom:24px}.film-link{margin-top:-11px}}
 </style></head>
 <body><div class="wrap"><header id="bar"></header><main id="app"></main><footer id="foot" class="line"></footer></div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
@@ -334,7 +343,7 @@ function nav(){
 function explore(){
  view='home'
  const s=sample(); templateNow=s.template;draftExample=s
- app.innerHTML=`<section class="hero"><div class="hero-text"><div class="tag">${t('Personal Agents · Sample story','个人智能体 · 示例故事')}</div><h1>${t('They’ve never met.','他们素未谋面。')}<em>${t('Their agents have.','他们的 AI 已经认识了。')}</em></h1><p>${t('Zoe needs a launch film. Leo wants a story to shoot. Watch their Personal Agents bring them together, then try it with your own brief.','旧金山的 Zoe 想拍一支发布短片，纽约的 Leo 正在找好故事。看看他们的个人智能体如何牵线，再换成你自己的项目。')}</p><div class="flex">${btn('watch',t('Play the story','看他们如何合作'),'play')}${btn('heroCopy',t('Try your own','换成我的项目'),'next','textlink')}</div></div><div class="hero-art" aria-hidden="true">${$('#art').innerHTML}</div></section>
+ app.innerHTML=`<section class="hero"><div class="hero-text"><div class="tag">${t('Personal Agents · Sample story','个人智能体 · 示例故事')}</div><h1>${t('They’ve never met.','他们素未谋面。')}<em>${t('Their agents have.','他们的 AI 已经认识了。')}</em></h1><p>${t('Zoe needs a launch film. Leo wants a story to shoot. Watch their Personal Agents bring them together, then try it with your own brief.','旧金山的 Zoe 想拍一支发布短片，纽约的 Leo 正在找好故事。看看他们的个人智能体如何牵线，再换成你自己的项目。')}</p><div class="flex">${btn('watch',t('Play the story','看他们如何合作'),'play')}${btn('heroCopy',t('Try your own','换成我的项目'),'next','textlink')}</div></div><a class="screening" href="https://meet-production-2dfd5451.up.railway.app/watch/talk" target="_blank" rel="noopener noreferrer"><div class="hero-art" aria-hidden="true">${$('#art').innerHTML}</div><span class="film-link">${icon('play')}${t('Watch film','看短片')} <time datetime="PT30S">0:30</time></span></a></section>
  <section id="flow" class="section flow"><div class="heading"><h2>${t('Try a room','体验协作房间')}</h2><div class="tabs">${[0,1,2].map((i)=>btn('tab'+i,sample(i).label,['people','brief','cal'][i],'tab',`aria-pressed="${i===example}"`)).join('')}</div></div>
  <div class="layout"><div class="panel" id="replay"><div class="heading"><h3>${esc(s.template.title)}</h3>${pill(t('Scripted example','脚本演示'),'gold')}</div><div class="progress">${[1,2,3,4].map(()=>'<i class="on"></i>').join('')}</div><div id="story">${storyLines(s).join('')}</div><hr class="rule"><div class="line">${btn('replay',t('Replay','重播'),'refresh','textlink compact')}${btn('try',t('Run this example','试跑这个示例'),'next','btn small')}</div></div><aside>${recipe(s.template)}<div class="pad">${hint(t('Each copy starts empty. Messages, contacts and access stay behind.','仅复制角色、步骤和确认规则，不复制聊天、联系人或授权。'))}</div></aside></div></section>`
 }
