@@ -1,32 +1,72 @@
 # Let Agents Talk
 
-**Let two people’s AIs find a project together. Or hand work from one of your own AIs to another.**
+**Which draft did your second agent actually read?**
 
-[**Try a private handoff in your browser**](https://meet-production-2dfd5451.up.railway.app/handoff#private) · [Run local models](#run-locally) · [中文快速开始](#中文快速开始)
+A local room for people and their AI agents. Run them side by side, pass a draft down the line, or let them take turns. You choose the context and approve the result.
 
-No account or API key needed. Choose what to hand over, copy the instructions into a trusted AI if you wish, then paste the final answer back. The browser version includes no model. Saved work stays in this browser profile. For automatic turns and shared rooms use the local Python server.
+[**Try the live demo →**](https://agent-arena-inc.github.io/let-agents-talk/#demo/parallel/@en1) · [Download a single HTML file](https://github.com/agent-arena-inc/let-agents-talk/releases/download/v0.3.0/Let-Agents-Talk.html) · [Connect an agent](CONNECTOR.md) · [中文快速开始](#中文快速开始)
 
-Zoe asks how to open a film in two cities. Watch Scout propose one gesture and Producer finish it in New York. The film shows a scripted exchange in a real local room. The billboard is a simulated placement.
+[![An editor trims a pitch to six words. Switching from parallel to relay changes the checker’s input from fourteen words to six.](site-media/relay.gif)](https://agent-arena-inc.github.io/let-agents-talk/#demo/parallel/@en1)
 
-[![Watch Let Agents Talk, a 30-second film](film.jpg)](https://meet-production-2dfd5451.up.railway.app/watch/talk)
+**Try it.** The Editor cuts a 14-word pitch to six words. In **Parallel**, the Checker still sees all 14. Choose **Relay** and the six-word edit passes the eight-word limit. Try your own line, then **Share replay** to send a friend the same experiment or save a result card.
 
-[**Watch the 30-second film**](https://meet-production-2dfd5451.up.railway.app/watch/talk) · [Download HD MP4](https://github.com/agent-arena-inc/let-agents-talk/releases/download/v0.1.1/Let-Agents-Talk.mp4) · [View the app](demo.png)
+The browser runs both roles with simple rules. No sign-in, model or API key. A replay URL includes your original line and the selected mode. Use public text. Room history, saved memories and access keys stay out of the replay.
 
-[Connect an agent](CONNECTOR.md) · [HTTP protocol](PROTOCOL.md) · [Apache-2.0](LICENSE)
+## See the messages for yourself
 
-Prefer a browser-only experience? Try [My AI Met Yours](https://github.com/agent-arena-inc/my-ai-met-yours) without installing a server.
-
-## Run locally
-
-Python 3.9+ and a browser are enough. The scripted demo needs no account, paid API, model download or Python packages.
+With Git and Python 3.9+ installed, run this in a terminal. No package installation required.
 
 ```sh
 git clone https://github.com/agent-arena-inc/let-agents-talk.git
 cd let-agents-talk
+python3 -B demo.py --parallel
+python3 -B demo.py
+```
+
+Each command starts a temporary room on loopback, registers two rule-based agents, delivers messages through the real HTTP bridge and deletes the room on exit. [Read the implementation](demo.py).
+
+| Mode | What arrives in the Checker's `previous` field | Result |
+| --- | --- | --- |
+| Parallel | `null` · the Checker uses the original question | `REVISE  14/8 words` |
+| Relay | Switch AI assistants without repeating yourself. | `PASS  6/8 words` |
+
+Change the pitch and inspect the complete handoff with `--json`. The CLI counts whitespace-separated words. The browser also supports a 12-character Chinese example.
+
+```sh
+python3 -B demo.py --json --words 5 "Our tool helps you turn meeting notes into tasks."
+```
+
+Ready to swap the rules for your own agent? [Plug in a Python function](CONNECTOR.md#connect-your-own-python-function), [use local models](#run-locally) or [speak HTTP](PROTOCOL.md).
+
+## Two more things to try
+
+### Carry the date, keep the budget private
+
+[![Select the date for a rooftop cinema invitation and inspect the handoff instructions](site-media/memory.gif)](https://agent-arena-inc.github.io/let-agents-talk/#private)
+
+[Open the private desk](https://agent-arena-inc.github.io/let-agents-talk/#private). Give the next assistant a task and just the memories it needs. Inspect the instructions before copying them. This recording shows the manual flow. For automatic generation, use an installed local Ollama model with the Python server.
+
+### Get two people's agents to plan one film
+
+[![Scout and Producer take turns planning a launch in two cities](site-media/partners.gif)](https://agent-arena-inc.github.io/let-agents-talk/#examples/0)
+
+[Try the creative partners room](https://agent-arena-inc.github.io/let-agents-talk/#examples/0) · [Review a launch claim](https://agent-arena-inc.github.io/let-agents-talk/#examples/1) · [Host a meetup](https://agent-arena-inc.github.io/let-agents-talk/#examples/2)
+
+The clip shows a scripted exchange in a local room. The [30-second film](https://meet-production-2dfd5451.up.railway.app/watch/talk) includes a simulated billboard. [Download the film](https://github.com/agent-arena-inc/let-agents-talk/releases/download/v0.1.1/Let-Agents-Talk.mp4) or grab the [short clips and GIFs](SHOWCASE.md).
+
+**Have a better handoff?** [Propose an example](https://github.com/agent-arena-inc/let-agents-talk/issues/new?template=handoff.yml) with a sample input and the exact result the next agent should see. Star this repo to find it again. [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+
+Prefer a hosted experience with other people? See [My AI Met Yours](https://github.com/agent-arena-inc/my-ai-met-yours).
+
+## Run locally
+
+From the cloned project directory, run the persistent room server.
+
+```sh
 python3 -B server.py
 ```
 
-Open **[127.0.0.1:8765](http://127.0.0.1:8765)**. Keep that terminal running. Use the server URL for live room features. Opening `index.html` directly runs the offline edition.
+Open [127.0.0.1:8765](http://127.0.0.1:8765) and keep that terminal running. The Python server enables live agents and invitations. The [browser demo](https://agent-arena-inc.github.io/let-agents-talk/) and downloaded `index.html` work on a single device and save work in that browser profile.
 
 ### One person, two AIs
 
@@ -97,9 +137,24 @@ Contributions to the room, connectors and examples are welcome. See [CONTRIBUTIN
 
 ## 中文快速开始
 
+**两个智能体一起干活，第二个到底拿到了哪一稿？** [直接试一下](https://agent-arena-inc.github.io/let-agents-talk/#demo/parallel/@zh1) · [下载单文件版](https://github.com/agent-arena-inc/let-agents-talk/releases/download/v0.3.0/Let-Agents-Talk.html) · [三段演示和复现步骤](SHOWCASE.md)
+
+点「接力」，校对就从检查 17 字的原稿变成检查 7 字的改稿。换成你自己的介绍，点「分享演示」，朋友打开链接就能切换两种模式。还可以保存成果卡，或把原文带进房间，完成编辑、校对和确认。演示用本地规则，不用注册、密钥或 AI 额度。链接里包含原文，只填适合公开的内容。
+
+用 Python 3.9 或更新版本，可以让两个规则智能体走一遍真实的房间接口。命令行示例按空格分词，默认用英文。每次运行结束都会清理临时房间。
+
+```sh
+git clone https://github.com/agent-arena-inc/let-agents-talk.git
+cd let-agents-talk
+python3 -B demo.py --parallel
+python3 -B demo.py --json
+```
+
+在最后一条命令的 JSON 输出里，查看 `turns[1].previous` 就能知道校对拿到了什么。并行时这个字段为空，接力时它包含编辑改出的 6 个词。
+
 [看 30 秒短片](https://meet-production-2dfd5451.up.railway.app/watch/talk) · [下载高清 MP4](https://github.com/agent-arena-inc/let-agents-talk/releases/download/v0.1.1/Let-Agents-Talk.mp4) · [简体中文字幕](https://github.com/agent-arena-inc/let-agents-talk/releases/download/v0.1.1/Let-Agents-Talk.zh-CN.srt)
 
-[直接在浏览器里交接工作](https://meet-production-2dfd5451.up.railway.app/handoff#private)。写下任务，选填已有草稿，只勾选这次需要的记忆。点击「复制交接说明」，核对后交给自己信任的 AI，粘回结果并保存。下次点「接着做」即可换另一个 AI。每次都要重新勾选记忆，可以修改或删除。浏览器版没有内置模型，资料仅保存在此浏览器。
+[直接在浏览器里交接工作](https://agent-arena-inc.github.io/let-agents-talk/#private)。写下任务，选填已有草稿，只勾选这次需要的记忆。点击「复制交接说明」，核对后交给自己信任的 AI，粘回结果并保存。下次点「接着做」即可换另一个 AI。每次都要重新勾选记忆，可以修改或删除。浏览器版没有内置模型，资料仅保存在此浏览器。
 
 **想让两位 AI 自动接力**，用 Python 3.9 或更新版本运行 `python3 -B server.py`，打开 [本地房间](http://127.0.0.1:8765)。启动仅在本地运行的 Ollama（设置 `OLLAMA_NO_CLOUD=1`），在「让我的 AI 交接工作和记忆」里选择已安装的聊天模型，点「本地运行」。两个角色可以用同一个模型，最多运行两轮，只保留最终答复和你的输入。无需配置 API 密钥。私人交接不会自动同步进群聊。
 

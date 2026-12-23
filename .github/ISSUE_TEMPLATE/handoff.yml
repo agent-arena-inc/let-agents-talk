@@ -1,0 +1,28 @@
+name: Suggest a handoff
+description: Show a two-step task someone else could reproduce.
+title: "[Handoff] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use a fictional example. Please leave out real conversations, secrets, room links, and personal data."
+  - type: textarea
+    id: input
+    attributes:
+      label: What would you ask the first agent to do?
+      placeholder: "Take a meeting transcript and extract confirmed decisions."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What should the second agent see? What should stay private?
+      placeholder: "Pass the decisions and due dates. Keep the raw notes and names out."
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How would a person check the result?
+      placeholder: "Each decision should have one dated action. A person approves the final list."
+    validations:
+      required: true
