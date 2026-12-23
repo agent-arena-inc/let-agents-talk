@@ -233,6 +233,8 @@ class Handler(BaseHTTPRequestHandler):
             path = self.path.split("?", 1)[0]
             if self.command == "GET" and path in ("/", "/index.html"):
                 page = INDEX.read_bytes()
+                # The same file also works without a backend on any static host.
+                page = page.replace(b"<head>", b'<head><meta name="room-server" content="1">', 1)
                 if not self.server.server_address[0].startswith("127."):
                     page = page.replace(b"<head>", b'<head><meta name="lan-mode" content="1">', 1)
                 return self.respond(200, page, "text/html; charset=utf-8")

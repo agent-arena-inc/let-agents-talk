@@ -4,7 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7f6ee">
-<title>Let Agents Talk</title>
+<title>Let Agents Talk · Two agents. One handoff.</title>
+<meta name="description" content="Compare two agents working in parallel and in a relay. Edit a line, share a replay, or run the open-source Python room with your own agents.">
+<meta property="og:title" content="Let Agents Talk · Two agents. One handoff.">
+<meta property="og:description" content="Which draft reaches the second agent? Switch between parallel and relay in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://agent-arena-inc.github.io/let-agents-talk/site-media/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif;color:#162e27;background:#fcfcf8;--pine:#124e3e;--ink:#132f26;--light:#eff3e8;--cream:#f6f4e9;--line:#dfe3d9;--gray:#56675e;--serif:Georgia,"Times New Roman","Songti SC",serif;--mono:ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}body,p,h1,h2,h3,h4,figure{margin:0}h1,h2,h3,h4{line-height:1.14;letter-spacing:-.035em;font-weight:600}p{line-height:1.54}button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;border:0;background:none;padding:0;color:inherit;-webkit-tap-highlight-color:transparent}button{transition:background .18s,transform .2s,color .2s}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b2c865;outline-offset:3px}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:default}button:not(.btn,.logo):hover,a:not(.btn):hover{color:#477563}b,strong{font-weight:620}.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex-shrink:0;vertical-align:middle}em{font-family:var(--serif);font-weight:400;color:var(--pine)}
@@ -16,8 +22,8 @@ header,.flex,.btn,nav,.line,.row,.heading,.mark,.pill,.tab,.tag{display:flex;ali
 .hero{background:var(--cream);display:grid;grid-template-columns:46fr 54fr;align-items:center;position:relative;overflow:hidden;border-radius:28px;isolation:isolate;min-height:430px}
 .hero:before,.poster:before{content:"";pointer-events:none;position:absolute;inset:0;opacity:.053;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='black' filter='url(%23noise)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
 .hero-text{padding:56px 0 58px clamp(30px,4.3vw,64px);z-index:1;position:relative}
-.hero h1{font-size:clamp(41px,4.55vw,65px);line-height:1.02;letter-spacing:-.061em;font-weight:560;margin:21px 0 19px;white-space:nowrap}
-.hero h1 em{letter-spacing:-.055em;font-size:1.02em;display:block;margin-top:5px}.hero-text p{max-width:413px;letter-spacing:-.012em;color:#465952;font-size:clamp(16px,1.27vw,18px);text-wrap:pretty}.hero-text .flex{gap:20px;margin-top:30px}.hero-art{padding:12px 20px 12px 0;min-width:0}.hero-art>svg{width:100%;display:block;height:auto}
+.hero .story-title{font-size:clamp(41px,4.55vw,65px);line-height:1.02;letter-spacing:-.061em;font-weight:560;margin:21px 0 19px;white-space:nowrap}
+.hero .story-title em{letter-spacing:-.055em;font-size:1.02em;display:block;margin-top:5px}.hero-text p{max-width:413px;letter-spacing:-.012em;color:#465952;font-size:clamp(16px,1.27vw,18px);text-wrap:pretty}.hero-text .flex{gap:20px;margin-top:30px}.hero-art{padding:12px 20px 12px 0;min-width:0}.hero-art>svg{width:100%;display:block;height:auto}
 .tag{font:540 12px/1.4 var(--mono);color:#346351;text-transform:uppercase;letter-spacing:.1em;gap:8px}.tag:before{content:"";background:currentColor;width:7px;height:7px;flex-shrink:0;border-radius:50%}.caption{font-size:13px;color:var(--gray)}.pill{display:inline-flex;gap:6px;color:#486354;background:var(--light);border-radius:22px;padding:5px 11px;font-weight:550;font-size:12px;letter-spacing:.005em}.pill .ico{width:14px;height:14px}.pill.gold{color:#80461a;background:#faecd7}
 .section{margin-top:40px}.heading{gap:16px;flex-wrap:wrap}.heading h2,h2{font-size:clamp(27px,2.3vw,35px);font-weight:560;letter-spacing:-.04em}h3{font-size:20px;letter-spacing:-.026em}.tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tab{color:var(--gray);gap:7px;border-radius:30px;padding:9px 16px;line-height:1.5;font-size:14px;font-weight:510}.tab[aria-pressed=true]{background:#e6edde;color:var(--pine)}.tab:hover{background:#f1f3ea}.tab .ico{width:17px;height:17px}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(305px,1fr);align-items:start;gap:22px;margin:20px 0 28px}.panel{padding:clamp(22px,2.1vw,32px);background:#fff;border:1px solid var(--line);border-radius:22px;min-width:0;box-shadow:0 5px 20px #22352a03;overflow-wrap:anywhere}.panel.soft{border-color:transparent;background:#edf1e7}.panel+.panel{margin-top:18px}.panel p{color:var(--gray)}.panel .heading{margin-bottom:18px}.rule{border:none;border-top:1px solid var(--line);margin:20px 0}
 .entry{position:relative;display:flex;gap:15px;padding:14px 0;align-items:flex-start;animation:enter .32s both}.entry:last-child{padding-bottom:0}.entry+.entry:before{content:"";position:absolute;left:21px;bottom:calc(100% - 8px);height:22px;border-left:1px dashed #b6c4b7}
@@ -28,11 +34,11 @@ label,.label{font-size:14px;display:block;font-weight:570;margin-bottom:16px}inp
 dialog{background:#fcfcf9;padding:clamp(18px,3.1vw,35px);width:min(94vw,590px);color:var(--ink);border:none;border-radius:22px;max-height:90vh;max-height:90dvh;box-shadow:0 14px 80px #14291929;overflow:auto}dialog::backdrop{background:#102a22a1;backdrop-filter:blur(4px)}dialog .heading{margin-bottom:18px}dialog h2{font-size:25px}.x{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#edf1e9}dialog p{font-size:15px;margin-bottom:13px;white-space:pre-line}dialog .line{gap:9px}
 #toast{position:fixed;bottom:24px;max-width:90vw;border-radius:16px;padding:12px 18px;background:#103e30;color:white;box-shadow:0 5px 20px #12342121;z-index:10;left:50%;transform:translateX(-50%);font-size:14px;overflow-wrap:anywhere;text-align:center}#toast:empty{display:none}#problem{color:#97442c;font-size:14px;margin:12px 0}#problem:empty{display:none}.listitem{display:flex;gap:16px;width:100%;text-align:left;align-items:center;border-top:1px solid var(--line);padding:20px 2px}.listitem span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.listitem .caption{display:block;margin-top:4px}footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--gray);margin-top:40px}footer .ico{width:15px;height:15px}
 #chatlog{max-height:340px;overflow-y:auto}.bubble{padding:10px 0;overflow-wrap:anywhere;font-size:14px}.bubble p{margin-top:4px;white-space:pre-wrap}.highlight{padding:18px 20px;border-radius:14px;background:#f6f6eb;margin:16px 0;overflow-wrap:anywhere}.flow{scroll-margin-top:16px}.poster{position:relative;isolation:isolate;overflow:hidden;background:var(--cream);padding:clamp(22px,5vw,68px);border-radius:26px;overflow-wrap:anywhere}.poster .quote{font-size:clamp(25px,2.9vw,40px);line-height:1.2;font-family:var(--serif);max-width:850px;margin:24px 0 28px;color:#1d4939}.refresh-error{color:#86381c}body:has(dialog[open]){overflow:hidden}
-:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) h3{letter-spacing:-.03em}:lang(zh-CN) .hero h1 em{font-size:.92em;font-style:normal}
+:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) h3{letter-spacing:-.03em}:lang(zh-CN) .hero .story-title em{font-size:.92em;font-style:normal}
 @keyframes enter{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:980px){.hero-text{padding:36px 0 38px 30px}.hero-art{padding:0 9px 0 0}.hero{min-height:360px}.hero-text .flex{gap:12px}.btn{min-height:44px;padding:0 17px;font-size:15px}.layout{grid-template-columns:minmax(0,1.5fr) minmax(256px,1fr);gap:14px}.hero-text .textlink{font-size:14px}.heading h2{font-size:27px}}
-@media(max-width:780px){.hero{grid-template-columns:1fr;min-height:auto}.hero-text{padding:34px 26px 0}.hero h1{font-size:clamp(33px,7.9vw,49px);margin:19px 0 15px}.hero-text p{max-width:520px;font-size:16px}.hero-art{max-width:540px;margin:0 auto;padding:7px 10px 16px;width:100%}.hero-text .flex{margin-top:22px;gap:18px}.layout{grid-template-columns:1fr;gap:14px}.section{margin-top:28px}.heading{gap:11px}header nav{gap:15px}header{height:70px}.mark{gap:7px}.logo{font-size:35px}.mark .edition{font-size:15px}.hide-mobile{display:none}.panel{border-radius:17px}.tabs{gap:5px}.tab{font-size:13px;padding:8px 12px;gap:5px}.entry{gap:12px}.flex{gap:10px}.grid2{gap:0;grid-template-columns:1fr}.roomhead{margin:21px 0}.hero-text .tag{font-size:11px}.panel+.panel{margin-top:14px}.row{gap:8px}.subnav{font-size:13px}.hero,.poster{border-radius:19px}.wrap{width:92.5%}.entry p{font-size:15px}}
-@media(max-width:480px){.mark .slash,.mark .edition,.tab .ico{display:none}.hero-text{padding:29px 19px 0}.hero h1{font-size:clamp(30px,8.3vw,42px)}header nav{gap:12px;font-size:13px}.btn.small{padding:0 12px;min-height:36px;font-size:13px}.hero-text .flex{gap:12px}.hero .btn{font-size:14px;padding:0 14px}.panel{padding:17px}.tabs{gap:0}.heading h2{font-size:25px}.hero-text .textlink{font-size:13px}.btn{font-size:14px}.hero-art{padding-top:14px}.tag{font-size:11px}}
+@media(max-width:780px){.hero{grid-template-columns:1fr;min-height:auto}.hero-text{padding:34px 26px 0}.hero .story-title{font-size:clamp(33px,7.9vw,49px);margin:19px 0 15px}.hero-text p{max-width:520px;font-size:16px}.hero-art{max-width:540px;margin:0 auto;padding:7px 10px 16px;width:100%}.hero-text .flex{margin-top:22px;gap:18px}.layout{grid-template-columns:1fr;gap:14px}.section{margin-top:28px}.heading{gap:11px}header nav{gap:15px}header{height:70px}.mark{gap:7px}.logo{font-size:35px}.mark .edition{font-size:15px}.hide-mobile{display:none}.panel{border-radius:17px}.tabs{gap:5px}.tab{font-size:13px;padding:8px 12px;gap:5px}.entry{gap:12px}.flex{gap:10px}.grid2{gap:0;grid-template-columns:1fr}.roomhead{margin:21px 0}.hero-text .tag{font-size:11px}.panel+.panel{margin-top:14px}.row{gap:8px}.subnav{font-size:13px}.hero,.poster{border-radius:19px}.wrap{width:92.5%}.entry p{font-size:15px}}
+@media(max-width:480px){.mark .slash,.mark .edition,.tab .ico{display:none}.hero-text{padding:29px 19px 0}.hero .story-title{font-size:clamp(30px,8.3vw,42px)}header nav{gap:12px;font-size:13px}.btn.small{padding:0 12px;min-height:36px;font-size:13px}.hero-text .flex{gap:12px}.hero .btn{font-size:14px;padding:0 14px}.panel{padding:17px}.tabs{gap:0}.heading h2{font-size:25px}.hero-text .textlink{font-size:13px}.btn{font-size:14px}.hero-art{padding-top:14px}.tag{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .logo{font-size:34px;white-space:nowrap;letter-spacing:-.055em}
@@ -56,8 +62,8 @@ body{overflow-wrap:anywhere}
 .resultrow{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .resultrow>span{flex:1;min-width:0}
 #modal{overflow-wrap:anywhere}
-:lang(zh-CN) .hero h1{font-size:clamp(32px,4vw,55px)}
-@media(max-width:780px){.hero h1{white-space:normal}:lang(zh-CN) .hero h1{font-size:clamp(26px,8.3vw,47px)}.logo{font-size:30px}}
+:lang(zh-CN) .hero .story-title{font-size:clamp(32px,4vw,55px)}
+@media(max-width:780px){.hero .story-title{white-space:normal}:lang(zh-CN) .hero .story-title{font-size:clamp(26px,8.3vw,47px)}.logo{font-size:30px}}
 @media(max-width:530px){.logo{font-size:clamp(20px,6vw,27px)}header nav{gap:10px;font-size:13px}header .btn.small{padding:0 10px}header .btn .ico{display:none}}
 @media(max-width:380px){header{gap:5px}header nav{gap:8px;font-size:12px}header .btn.small{padding:0 8px;font-size:12px}.logo{font-size:19px}.hero-text .flex{flex-wrap:wrap}.tab{padding:8px 9px}}
 
@@ -101,6 +107,65 @@ header nav,header nav .btn{white-space:nowrap}
 :lang(zh-CN) .roomhead em{font-style:normal}
 @media(max-width:390px){.pair:has(select){grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:560px){.pair{gap:10px}.pair input,.pair select{padding:10px 8px}.memory{gap:7px;flex-wrap:wrap}.memory label{flex-basis:100%}}
+/* Interactive workbench. All three views also work from the single HTML file. */
+.lab{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);background:#f3f3e7;border-radius:29px;isolation:isolate;overflow:hidden}
+.lab-copy{padding:clamp(26px,3.5vw,49px) clamp(22px,3.6vw,52px);align-self:center}
+.lab h1{font-size:clamp(44px,4.95vw,68px);font-weight:560;letter-spacing:-.065em;line-height:1.01;margin:20px 0 15px}
+.lab h1 em{display:block;font-size:1.07em;letter-spacing:-.06em}
+.lab-copy>p{font-size:clamp(16px,1.27vw,18px);letter-spacing:-.012em;color:#465952;text-wrap:pretty;max-width:460px}
+.lab .tag{font-size:11px;letter-spacing:.105em}
+.lab-input{margin-top:25px}
+.lab-input label{margin:0;display:flex;gap:10px;align-items:baseline}
+.lab-input textarea{margin:9px 0 0;min-height:84px;resize:none;font-size:17px;letter-spacing:-.01em;line-height:1.45;padding:13px 16px;border:1px solid #c6d0c0;border-radius:15px;background:#fffefb}
+.lab-input .caption{font-family:var(--mono);font-size:12px;font-weight:400}
+.lab-actions{margin-top:18px;gap:18px}
+.lab-actions .btn{min-height:44px;font-size:15px;padding:10px 19px}
+.lab-actions .textlink,.lab-input button{font-size:14px}
+.lab-stage{position:relative;isolation:isolate;background:linear-gradient(125deg,#0e4e40,#072f29);display:flex;justify-content:center;flex-direction:column;align-items:stretch;gap:0;padding:clamp(24px,3.4vw,50px) clamp(24px,4vw,60px);overflow:hidden}
+.lab-stage:before,.lab-stage:after{position:absolute;content:"";display:block;width:660px;height:490px;background:repeating-radial-gradient(ellipse,#d7ee9200 0px 16px,#cae29f29 17px,#cae29f00 18px);transform:rotate(-36deg);z-index:-1;top:-215px;right:-300px;pointer-events:none}
+.lab-stage:after{inset:auto auto -250px -256px;transform:rotate(28deg);opacity:.65}
+.lab-tabs{display:flex;background:#062e25;border:1px solid #ffffff38;align-self:center;border-radius:40px;padding:4px;gap:4px;margin-bottom:20px;max-width:100%}
+.lab-tabs button{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 19px;color:#f3f5e8;font-size:15px;min-width:116px;font-weight:560;line-height:1.35;border-radius:32px}
+.lab-tabs button[aria-pressed=true]{background:#d9f48e;color:#113b27}
+.lab-tabs button:hover{box-shadow:inset 0 0 0 1px #d9f48e;color:#d9f48e}
+.lab-tabs button[aria-pressed=true]:hover{color:var(--ink)}
+.lab-tabs .ico{width:18px;height:18px}
+.lab-role{padding:20px 23px;background:#fffef8;border-radius:19px;box-shadow:0 5px 15px #061c1826;position:relative;min-width:0}
+.lab-role .face{width:35px;height:35px;flex-basis:35px;border-radius:12px}
+.lab-role .face svg{width:24px;height:24px}
+.lab-role h3{font-size:18px}
+.lab-role .row{gap:10px}
+.lab-role .hint{margin-left:auto;font-size:13px;color:var(--gray);text-align:right}
+.lab-result{font:normal 26px/1.2 var(--serif);letter-spacing:-.025em;margin-top:13px;min-height:2.4em;overflow-wrap:anywhere}
+.lab-bridge{padding-left:30px;gap:13px;display:flex;font:500 13px/1.25 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#ddf1c9;align-items:center;min-height:49px}
+.lab-bridge svg{width:22px;height:45px;flex:none;overflow:visible}
+.lab-bridge .trail{stroke:#d9f48e;stroke-dasharray:4 4;animation:travel 1s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-16}}
+.lab-score{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:12px 0 10px}
+.lab-score strong{font-size:30px;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.12}
+.lab-score strong span{font-size:17px;letter-spacing:-.01em;font-weight:490;color:#506259}
+.lab-score b{color:#1a573f;font-size:14px;background:#e3f1c2;border-radius:20px;padding:4px 12px}
+.lab-score b.over{color:#853f17;background:#ffe2c3}
+.lab-gauge{display:flex;gap:4px;height:7px}
+.lab-gauge i{flex:1;background:#e0e5dc;border-radius:6px}
+.lab-gauge i.filled{background:var(--pine)}
+.lab-gauge i.over{background:#db803a}
+.lab-status{display:flex;align-items:center;gap:7px;align-self:center;color:#dce9dc;font-size:13px;margin-top:18px;text-align:center}
+.lab-status .ico{width:15px;height:15px}
+.lab-ways{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:22px 6px;font-size:15px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.lab-ways .textlink:last-child{margin-left:auto}
+.lab-ways .ico,.lab-input .ico,.lab-actions .ico{width:17px;height:17px}
+.lab-ways a:hover,.lab-ways button:hover,header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.lab-preview{overflow-wrap:anywhere;background:var(--cream);border-radius:15px;padding:16px 19px}
+.lab-preview p{line-height:1.4}
+.lab-preview blockquote{margin:10px 0 5px;font:23px/1.2 var(--serif);letter-spacing:-.02em}
+:lang(zh-CN) .lab h1{font-size:clamp(32px,4.1vw,56px);line-height:1.14}
+:lang(zh-CN) .lab em{font-style:normal;font-size:1em;letter-spacing:-.04em}
+:lang(zh-CN) .lab-result{font:500 21px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+@media(max-width:1070px){.lab-stage{padding:28px}.lab-role{padding:17px 19px}.lab-result{font-size:23px}.lab-actions{gap:14px}.lab-input textarea{font-size:16px}.lab-copy{padding:27px}.lab-ways{gap:17px;font-size:14px}.lab-bridge{padding-left:24px}}
+@media(max-width:840px){.lab{grid-template-columns:1fr;border-radius:22px}.lab-copy{padding:27px 26px}.lab h1,.lab h1:lang(zh-CN){margin:13px 0 12px;font-size:clamp(36px,8.4vw,47px)}.lab h1 em{display:inline}.lab-copy>p{max-width:unset;font-size:16px}.lab-stage{padding:24px max(18px,5vw)}.lab-input{margin-top:18px}.lab-input textarea{padding:12px;min-height:64px}.lab-result{min-height:0;margin-top:10px}.lab-tabs{margin-bottom:17px}.lab-tabs button{padding:8px 16px}.lab-score strong{font-size:26px}.lab-status{margin-top:14px}.lab-actions{margin-top:14px}.lab-bridge{min-height:38px}.lab-bridge svg{height:38px}.lab-ways{gap:16px 22px;margin-bottom:25px}.lab-ways .textlink:last-child{margin-left:0}}
+@media(max-width:570px){.lab-stage{padding:19px 15px}.lab-copy{padding:22px 18px 18px}.lab-input{margin-top:13px}.lab-input textarea{line-height:1.35;margin-top:6px}.lab .tag{font-size:10px;letter-spacing:.08em}.lab h1 em{display:block}.lab h1:lang(zh-CN){font-size:31px}.lab h1{margin:12px 0 9px;font-size:40px}.lab-copy>p{font-size:15px;line-height:1.43}.lab-actions .btn{font-size:14px;min-height:40px;padding:9px 14px}.lab-actions .textlink,.lab-input button{font-size:13px}.lab-role{padding:14px 15px}.lab-role h3{font-size:16px}.lab-role .hint{font-size:12px;max-width:54%}.lab-role .face{width:30px;height:30px;flex-basis:30px;border-radius:9px}.lab-role .row{gap:8px}.lab-role .face svg{width:22px;height:22px}.lab-bridge{padding-left:19px;font-size:12px;gap:7px}.lab-result{font-size:21px}.lab-score{margin-top:9px}.lab-score strong{font-size:24px}.lab-score b{font-size:13px;padding:4px 9px}.lab-status{font-size:12px}.lab-ways{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:15px 8px}.lab-ways .textlink{gap:5px}.lab-tabs button{font-size:14px;min-width:102px}.lab-ways{padding:18px 0}}
+@media(max-width:370px){.lab-actions{gap:11px}.lab-actions .btn{padding-inline:11px}.lab-ways{grid-template-columns:1fr}.lab-input label{gap:6px}.lab-copy{padding-inline:14px}.lab-tabs button{padding-inline:11px}.lab-score strong{font-size:21px}.lab-score strong span{font-size:15px}.lab-actions .textlink{font-size:12px}.lab-input textarea{min-height:88px}}
 </style></head>
 <body><div class="wrap"><header id="bar"></header><main id="app"></main><footer id="foot" class="line"></footer></div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
@@ -306,7 +371,9 @@ header nav,header nav .btn{white-space:nowrap}
 
 
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
-const offline=location.protocol==='file:'||['/handoff','/handoff/'].includes(location.pathname), embedded=JSON.parse($('#capsule').textContent)
+const offline=location.protocol==='file:'||!$('meta[name=room-server]')||['/handoff','/handoff/'].includes(location.pathname), embedded=JSON.parse($('#capsule').textContent)
+// Strip the live-server marker before serializing a portable room.
+$('meta[name=room-server]')?.remove()
 const cleanShell='<!doctype html>\n'+document.documentElement.outerHTML
 const ram={}
 function get(k,def){try{let s=localStorage.getItem('let.agents.talk.'+k);if(s)return JSON.parse(s)}catch{}return ram[k]??def}
@@ -314,7 +381,7 @@ function put(k,v){ram[k]=v;try{localStorage.setItem('let.agents.talk.'+k,JSON.st
 let zh=get('zh',navigator.language.startsWith('zh')),current=null,example=0,templateNow=null,playTimer,pollTimer,toastTimer,publicNow,revision=0,view='',draftExample=null
 const t=(en,cn)=>zh?cn:en
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-const icons={play:'M7 4L20 12 7 20Z',next:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',plus:'M5 12h14M12 5v14',close:'M5 5l14 14M5 19L19 5',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',up:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',check:'m4 12 5 5L20 6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',copy:'M8 8h12v13H8zM4 16V3h12',refresh:'M4 11a8 8 0 1 1 1 5M4 4v7h6',people:'M2 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M9 10a3.5 3.5 0 1 0-.1 0M16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2',brief:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v4',cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4',edit:'M4 16L16 4q4-3 5 3L9 19l-6 2zM14 6l5 5',share:'M9 8l3-4 3 4m-3-4v11M7 10H4v11h16V10h-3',link:'M9 8l3-3a5 5 0 0 1 7 7l-3 3m-1 1-3 3a5 5 0 0 1-7-7l3-3m1 6 6-6',help:'M12 2a10 10 0 1 0 .01 0M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v.2'}
+const icons={parallel:'M4 8h16m-4-4 4 4-4 4M4 17h16m-4-4 4 4-4 4',relay:'M3 6h10a4 4 0 1 1 0 8h-2a3 3 0 0 0 0 6h10m-4-4 4 4-4 3',star:'M12 2l3 6.5 7 .9-5.1 4.9 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.4l7-.9z',code:'m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18',play:'M7 4L20 12 7 20Z',next:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',plus:'M5 12h14M12 5v14',close:'M5 5l14 14M5 19L19 5',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',up:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',check:'m4 12 5 5L20 6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',copy:'M8 8h12v13H8zM4 16V3h12',refresh:'M4 11a8 8 0 1 1 1 5M4 4v7h6',people:'M2 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M9 10a3.5 3.5 0 1 0-.1 0M16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2',brief:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v4',cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4',edit:'M4 16L16 4q4-3 5 3L9 19l-6 2zM14 6l5 5',share:'M9 8l3-4 3 4m-3-4v11M7 10H4v11h16V10h-3',link:'M9 8l3-3a5 5 0 0 1 7 7l-3 3m-1 1-3 3a5 5 0 0 1-7-7l3-3m1 6 6-6',help:'M12 2a10 10 0 1 0 .01 0M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v.2'}
 const icon=name=>name?`<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path ${name==='play'?'fill="currentColor"':''} d="${icons[name]}"/></svg>`:''
 const btn=(action,txt,ic='',cls='btn',attr='')=>`<button type="button" data-act="${action}" class="${cls}" ${attr}>${icon(ic)}${esc(txt)}</button>`
 const field=(name,caption,value='',limit=140,rows=0,required=true)=>`<label>${esc(caption)}${rows?`<textarea name="${name}" rows="${rows}" maxlength="${limit}" ${required?'required':''}>${esc(value)}</textarea>`:`<input name="${name}" maxlength="${limit}" ${required?'required':''} value="${esc(value)}">`}</label>`
@@ -358,14 +425,233 @@ function popup(title,body){
 function nav(){
  document.documentElement.lang=zh?'zh-CN':'en'
  $('#bar').innerHTML=`<a href="#home" class="mark"><span class="logo">Let Agents Talk<i>.</i></span></a><nav>${btn('lang',t('中文','EN'),'','')}<a href="#mine">${t('My rooms','我的房间')}</a>${btn('import',t('Import','导入'),'up','textlink hide-mobile')}${btn('new',t('New room','新房间'),'plus','btn small',`aria-label="${t('New room','新房间')}"`)}</nav>`
- $('#foot').innerHTML=`<span>${offline?t('Offline edition · Saved in this browser','离线版 · 保存在本浏览器'):t('Local server · Private pilot','本地服务 · 内测版')}</span><div class="flex">${btn('import',t('Import recipe','导入模板'),'up','textlink')}${btn('help',t('How it works','使用说明'),'help','textlink')}</div>`
+ $('#foot').innerHTML=`<span>${offline?t('Browser edition · Saved on this device','浏览器版 · 保存在此设备'):t('Local server · Self-hosted','本地服务 · 自行托管')}</span><div class="flex">${btn('import',t('Import recipe','导入模板'),'up','textlink')}${btn('help',t('How it works','使用说明'),'help','textlink')}</div>`
 }
+
+// The browser can open from disk. Mirror demo.py's Editor and Checker without a server.
+const sourceURL='https://github.com/agent-arena-inc/let-agents-talk'
+const demoURL='https://agent-arena-inc.github.io/let-agents-talk/'
+const lineLimit=160
+const normalizeLine=s=>s.trim().replace(/\s+/g,' ')
+const pitches=(cn=zh)=>{
+ const t=(en,ch)=>cn?ch:en
+ return [
+ t('Our platform makes it easy for you to switch AI assistants without repeating yourself.','我们的产品可以帮助你换个助手接着做'),
+ t('Our app lets you turn a photo of your street into a game.','我们的应用能把你家门口的照片变成一个可以探索的游戏'),
+ t('Our tool helps you turn meeting notes into tasks.','这款工具可以帮你把会议记录变成任务')
+ ]
+}
+const invalidLine=line=>!line||line.length>lineLimit||
+ /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\ud800-\udfff]|lat_[A-Za-z0-9_-]{43}|desk_[0-9a-f]{64}|#invite\/[\w-]+\/[\w-]+/u.test(line)
+function editLine(text){
+ if(/[\u3400-\u9fff]/.test(text)){
+  return text.replace(/^(?:我们(?:的产品|的应用|的平台)?|这款(?:工具|应用|产品))(?:可以|能)?(?:帮助你|帮你|让你)?(?=.)/,'')
+   .replace(/可以进行/g,'可以').replace(/在短短的时间内/g,'快速')
+ }
+ let line=text.replace(/^(?:(?:our|this) (?:platform|app|tool|product)|we) (?:makes? it easy for you to|helps? you(?: to)?|allows? you to|enables? you to|lets? you) (?=[\p{L}\p{N}_])/iu,'')
+ const pairs={'in order to':'to','utilize':'use','utilizes':'uses','with the help of':'with',
+   'a large number of':'many','at this point in time':'now','in the event that':'if','in just a few clicks':'in a few clicks'}
+ for(const [a,b] of Object.entries(pairs))line=line.replace(new RegExp('\\b'+a+'\\b','gi'),b)
+ line=line.replace(/\b(?:really (?:very )?|very )(?=(?:easy|simple|fast|quick|quickly|useful|helpful|powerful|clear|smart|reliable|efficient|good|great)\b)/gi,'')
+ return line.slice(0,1).toUpperCase()+line.slice(1)
+}
+const lab={mode:'relay',line:null,n:0,replay:null}
+const countLine=(s,cjk)=>!s?0:cjk?Array.from(s.replace(/\s/g,'')).length:s.split(' ').length
+function labData(){
+ const original=normalizeLine(lab.line??pitches()[lab.n])
+ const edited=editLine(original),relay=lab.mode==='relay',cjk=/[\u3400-\u9fff]/.test(original)
+ const count=s=>countLine(s,cjk)
+ const checked=relay?edited:original
+ return {original,edited,checked,relay,cjk,start:count(original),end:count(edited),score:count(checked),limit:cjk?12:8}
+}
+function openReplay(hash){
+ if(hash===lab.replay)return explore()
+ const match=/^demo\/(relay|parallel)\/([^/]+)$/.exec(hash)
+ if(!match||hash.length>2100)throw Error(t('Invalid replay link.','演示链接无效。'))
+ let line
+ const preset=/^@(en|zh)([123])$/.exec(match[2])
+ if(preset)line=pitches(preset[1]==='zh')[Number(preset[2])-1]
+ else try{line=normalizeLine(decodeURIComponent(match[2]))}catch{}
+ if(invalidLine(line))throw Error(t('Check the shared line.','请检查分享的文案。'))
+ lab.mode=match[1];lab.line=line;lab.replay=hash;lab.n=Math.max(0,pitches().indexOf(line))
+ explore()
+}
+function workbench(){
+ const tab=(name,label,ic)=>btn('labMode',label,ic,'',`data-set="${name}" aria-pressed="${lab.mode===name}"`)
+ return `<section class="lab" aria-labelledby="labTitle">
+ <div class="lab-copy"><div class="tag">${t('Open source · Agent playground','开源项目 · 在线演示')}</div>
+ <h1 id="labTitle">${t('Two agents.','两个智能体，')} <em>${t('One handoff.','一场接力。')}</em></h1>
+ <p id="labIntro"></p>
+ <div class="lab-input"><div class="line"><label for="pitch">${t('Your pitch','你的介绍')} <span class="caption" id="originalCount"></span></label>
+ ${btn('labNext',t('Next example','换个例子'),'refresh','textlink')}</div>
+ <textarea id="pitch" maxlength="${lineLimit}" spellcheck="false" autocomplete="off" rows="2" dir="auto" placeholder="${t('Try “Our app helps you…”','试试「我们的产品可以帮助你…」')}">${esc(lab.line??pitches()[lab.n])}</textarea></div>
+ <div class="flex lab-actions">${btn('labSwap','','next')}${btn('labShare',t('Share replay','分享演示'),'share','textlink')}</div></div>
+ <div class="lab-stage">
+ <div class="lab-tabs" role="group" aria-label="${t('Agent mode','运行方式')}">${tab('parallel',t('Parallel','并行'),'parallel')}${tab('relay',t('Relay','接力'),'relay')}</div>
+ <div class="lab-role"><div class="row">${avatar('a','')}<h3>${t('Editor','编辑')}</h3><span class="hint" id="editCount"></span></div>
+ <div class="lab-result" id="editLine" dir="auto"></div></div>
+ <div class="lab-bridge" aria-hidden="true"><svg viewBox="0 0 20 44" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg><span></span></div>
+ <div class="lab-role" aria-live="polite" aria-atomic="true"><div class="row">${avatar('b','')}<h3>${t('Checker','校对')}</h3><span class="hint" id="checkerInput"></span></div>
+ <div id="labVerdict" class="lab-score"></div><div aria-hidden="true" class="lab-gauge"></div></div>
+ <span class="lab-status">${icon('lock')}${t('Rule-based demo · In your browser · No API key','规则演示 · 浏览器本地运行 · 无需密钥')}</span>
+ </div></section>
+ <div class="lab-ways">
+ ${btn('labPython',t('Run in Python','用 Python 运行'),'code','textlink')}
+ ${btn('labRoom',t('Use this in a room','带进协作房间'),'people','textlink')}
+ ${(offline||localDesk)?privateLink():''}
+ <a href="${sourceURL}" class="textlink" target="_blank" rel="noopener noreferrer">${icon('star')}${t('Star on GitHub','在 GitHub 加星')}</a></div>`
+}
+function refreshLab(){
+ const {original,edited,relay,cjk,start,end,score,limit}=labData(),over=score>limit
+ const pitch=$('#pitch')
+ pitch.style.height='auto';pitch.style.height=Math.min(220,pitch.scrollHeight+2)+'px'
+ const units=cjk?t('characters','字'):t('words','词')
+ const measure=n=>zh?n+units:n+' '+(n===1?units.slice(0,-1):units)
+ $('#labIntro').textContent=t(`An editor trims your pitch. A checker enforces ${cjk?'a':'an'} ${limit}-${cjk?'character':'word'} limit. Switch modes to see which draft gets checked.`,`编辑负责精简文案，校对负责检查是否超过 ${limit} ${units}。切换模式，看看校对拿到的是哪一稿。`)
+ $('#originalCount').textContent=measure(start)
+ $('#editCount').textContent=!original?'':start===end?(original===edited?t('No filler found','无需精简'):measure(end)):t(`Cut ${measure(start-end)}`,`删去 ${measure(start-end)}`)
+ $('#editLine').textContent=edited||t('Write a line to begin.','写一句话试试。')
+ $('#checkerInput').textContent=relay?t('Reads the edit','检查改稿'):t('Reads the original','检查原稿')
+ $('.lab-bridge span').textContent=relay?t('Edited line passed to Checker','已把改稿交给校对'):t('Both get the original line','各自收到原稿')
+ $('.lab-bridge svg').innerHTML=relay?'<path class="trail" d="M10 0V39"/><path stroke="#d9f48e" d="M4 33l6 6 6-6"/>':'<path stroke="#daebd7" d="M6 14v16m8-16v16"/>'
+ const message=!score?t('Waiting','等待输入'):over?t(`${score-limit} over limit`,`超出 ${measure(score-limit)}`):t('Within limit','符合要求')
+ $('#labVerdict').innerHTML=`<strong>${score} <span>/ ${measure(limit)}</span></strong><b class="${over?'over':''}">${message}</b>`
+ $('.lab-gauge').innerHTML=Array.from({length:Math.min(limit+6,Math.max(limit,score))},(_,i)=>`<i class="${i>=limit?'over':i<score?'filled':''}"></i>`).join('')
+ for(const el of document.querySelectorAll('[data-set]'))el.setAttribute('aria-pressed',el.dataset.set===lab.mode)
+ $('[data-act="labSwap"]').innerHTML=esc(relay?t('Try parallel','切到并行'):t('Pass the edit','切到接力'))+icon('next')
+ for(const k of ['labRoom','labShare'])$('[data-act="'+k+'"]').disabled=!original
+}
+function initLab(){
+ $('#pitch').oninput=e=>{lab.line=e.target.value;refreshLab()}
+ refreshLab()
+}
+window.addEventListener('resize',()=>{if($('#pitch'))refreshLab()})
+function pitchRecipe(cjk,cn=zh){
+ const limit=cjk?12:8,t=(en,ch)=>cn?ch:en
+ const units=cjk?t('characters','字'):t('words','词')
+ return {title:t('Pitch clinic','一句话介绍'),author:'Let Agents Talk',approval:'owner',
+  goal:t('Write a clear one-line pitch.','把项目讲清楚。'),roleA:t('Editor','编辑'),roleB:t('Checker','校对'),
+  stepA:t('Trim filler from the brief. Preserve what makes it useful.','删掉空话，保留核心价值。'),
+  stepB:t(`Check that the draft preserves the meaning and fits within ${limit} ${units}. Revise if needed.`,`检查改稿是否准确，控制在 ${limit} ${units}以内，必要时修改。`),
+  deliverable:t('A final line and its length.','最终文案及长度。')}
+}
+function pitchDraft(r){
+ const q=r.template
+ for(const cn of [false,true]){
+  for(const cjk of [false,true]){
+   const recipe=pitchRecipe(cjk,cn)
+   if(!['stepA','stepB','roleA','roleB','goal','deliverable'].every(k=>recipe[k]===q[k]))continue
+   if(r.stage==='a')return editLine(normalizeLine(r.brief))
+   const line=normalizeLine(r.a.replace(/^\[(?:Scripted demo|模拟示例)\] /,''))
+   const count=countLine(line,cjk),limit=cjk?12:8,unit=cjk?t('characters','字'):t('words','词')
+   const status=count<=limit?t('Within limit','符合要求'):t('Over limit','超出限制')
+   return `${line}\n${status} · ${count} / ${limit} ${unit}`
+  }
+ }
+ return null
+}
+function labRoom(){
+ const {original,cjk}=labData()
+ start(pitchRecipe(cjk))
+ $('#make [name=brief]').value=original
+}
+function labPython(){
+ const commands=`git clone ${sourceURL}.git
+cd let-agents-talk
+python3 -B demo.py
+python3 -B demo.py --parallel`
+ popup(t('Run the local experiment','在本机验证接力'),
+ `<p>${t('These commands run the English example through two fresh rooms on your machine. Python 3.9+ is all you need after cloning.','下面的命令在你的电脑上用两个临时房间运行英文示例。下载后只需 Python 3.9 或以上版本。')}</p>
+ ${copyField('labCommands',t('Terminal','终端'),commands,5)}
+ <p class="low">${t('Add <code>--json</code> to inspect exactly what the second agent received. Both runs use rules and remove the temporary room on exit.','加上 <code>--json</code> 即可核对第二个智能体收到的内容。两个示例均使用规则，退出时自动清理临时房间。')}</p>
+ <a href="${sourceURL}/blob/main/demo.py" class="textlink" target="_blank" rel="noopener noreferrer">${t('Read demo.py','查看 demo.py')} ${icon('next')}</a>`)
+}
+function labShare(){
+ const {original,edited}=labData()
+ const preset=pitches().indexOf(original)
+ const value=preset<0?encodeURIComponent(original):'@'+(zh?'zh':'en')+(preset+1)
+ const href=demoURL+'#demo/'+lab.mode+'/'+value
+ popup(t('Share a replay','分享这次演示'),`<p>${t('Anyone with this link can read your original line and switch modes. Leave out private details. No room messages, memories or keys are included.','拿到链接的人能看到下面的原文并切换模式。请勿填写隐私。链接不含聊天、记忆或密钥。')}</p>
+ <div class="lab-preview"><div class="tag">${modeName(lab.mode)}</div><p class="low" dir="auto">${esc(original)}</p><div class="tag">${t('Editor','编辑')}</div><blockquote dir="auto">${esc(edited)}</blockquote></div>
+ ${copyField('labReplay',t('Replay link','演示链接'),href,2)}
+ <div class="flex low">${btn('labCard',t('Save result card','保存成果卡'),'down','btn small')}${navigator.share?btn('labNative',t('Share…','分享…'),'share','textlink'):''}</div>`)
+}
+async function labHandle(k,b){
+ if(k==='labPython')return labPython()
+ if(['labRoom','labShare','labCard','labNative'].includes(k)&&invalidLine(labData().original)){
+  return toast(t('Remove access keys, invite links or hidden characters from your pitch.','请移除密钥、邀请链接或隐藏字符。'))
+ }
+ if(k==='labRoom')return labRoom()
+ if(k==='labShare')return labShare()
+ if(k==='labCard')return saveCard()
+ if(k==='labNative'){
+  try{await navigator.share({title:'Let Agents Talk',text:t('Which draft will the second agent check?','第二个智能体会拿到哪一稿？'),url:$('#labReplay').value})}
+  catch(e){if(e.name!=='AbortError')toast(t('Copy the link above to share.','请复制上方链接分享。'))}
+  return
+ }
+ if(k==='labNext'){
+  lab.n=(lab.n+1)%pitches().length;lab.line=null;$('#pitch').value=pitches()[lab.n]
+ }else if(k==='labMode')lab.mode=b.dataset.set
+ else if(k==='labSwap')lab.mode=lab.mode==='relay'?'parallel':'relay'
+ refreshLab()
+}
+
+
+// Draw from the workbench fields only. No room, desk or invite state is exported.
+function saveCard(){
+ const {original,edited,start,end,cjk,limit,relay,score}=labData()
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ const font='-apple-system,BlinkMacSystemFont,Arial,"PingFang SC",sans-serif'
+ const serif='Georgia,"Times New Roman","Songti SC",serif'
+ const ink='#12382f',pine='#124e3e',lime='#d9f48e',paper='#f7f6ea'
+ const wrap=(s,style)=>{
+  ctx.font=style
+  const lines=['']
+  for(const word of s.match(/[\u3400-\u9fff]|[^\s\u3400-\u9fff]+\s*|\s+/gu)||[]){
+   if(ctx.measureText(lines[lines.length-1]+word).width<=1020){lines[lines.length-1]+=word;continue}
+   if(lines[lines.length-1])lines.push('')
+   for(const ch of Array.from(word)){
+    if(ctx.measureText(lines[lines.length-1]+ch).width>1020)lines.push('')
+    lines[lines.length-1]+=ch
+   }
+  }
+  return lines
+ }
+ const aStyle='38px '+font,bStyle='54px '+serif
+ const before=wrap(original,aStyle),after=wrap(edited,bStyle)
+ canvas.width=1200;canvas.height=535+before.length*52+after.length*70
+ const write=(text,x,y,style,color=ink)=>{ctx.font=style;ctx.fillStyle=color;ctx.fillText(text,x,y,1030)}
+ ctx.fillStyle=paper;ctx.fillRect(0,0,canvas.width,canvas.height)
+ write('Let Agents Talk.',78,97,'italic bold 58px Georgia',pine)
+ ctx.textAlign='right'
+ write(t('RULE-BASED DEMO','规则演示'),1114,88,'23px monospace',pine)
+ ctx.textAlign='left'
+ const unit=cjk?t('characters','字'):t('words','词')
+ const label=`bold 25px ${font}`
+ write(t('ORIGINAL','原稿')+'   /   '+start+' '+unit,82,186,label,pine)
+ let y=250
+ for(const line of before){write(line,82,y,aStyle);y+=52}
+ write(t('EDITOR','编辑')+'   /   '+end+' '+unit,82,y+45,label,pine)
+ y+=123
+ for(const line of after){write(line,82,y,bStyle);y+=70}
+ ctx.fillStyle=pine;ctx.fillRect(0,y-5,canvas.width,canvas.height-y+5)
+ write(t(relay?'Relay · Checker reads the edit':'Parallel · Checker reads the original',relay?'接力 · 校对收到改稿':'并行 · 校对收到原稿')+'     '+score+' / '+limit,82,y+61,'bold 36px '+font,lime)
+ write('github.com/agent-arena-inc/let-agents-talk',82,y+119,'26px monospace',paper)
+ canvas.toBlob(blob=>{
+  if(!blob)return toast(t('Could not save this card.','无法保存成果卡。'))
+  const a=document.createElement('a'),url=URL.createObjectURL(blob)
+  a.href=url;a.download='let-agents-talk-'+lab.mode+'.png';document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+ },'image/png')
+}
+
 function explore(){
  view='home'
  const s=sample(); templateNow=s.template;draftExample=s
- app.innerHTML=`<section class="hero"><div class="hero-text"><div class="tag">${t('Personal Agents · Sample story','个人智能体 · 示例故事')}</div><h1>${t('They’ve never met.','他们素未谋面。')}<em>${t('Their agents have.','他们的 AI 已经认识了。')}</em></h1><p>${t('Zoe needs a launch film. Leo wants a story to shoot. Watch their Personal Agents bring them together, then try it with your own brief.','旧金山的 Zoe 想拍一支发布短片，纽约的 Leo 正在找好故事。看看他们的个人智能体如何牵线，再换成你自己的项目。')}</p><div class="flex">${btn('watch',t('Play the story','看他们如何合作'),'play')}${btn('heroCopy',offline?t('Try your own','换成我的项目'):t('Match with a guest','邀请伙伴配对'),'next','textlink')}</div>${offline||localDesk?`<div class="solo">${privateLink()}</div>`:''}</div><a class="screening" href="https://meet-production-2dfd5451.up.railway.app/watch/talk" target="_blank" rel="noopener noreferrer"><div class="hero-art" aria-hidden="true">${$('#art').innerHTML}</div><span class="film-link">${icon('play')}${t('Watch film','看短片')} <time datetime="PT30S">0:30</time></span></a></section>
+ app.innerHTML=workbench()+`<section class="hero" id="partners"><div class="hero-text"><div class="tag">${t('Personal Agents · Sample story','个人智能体 · 示例故事')}</div><h2 class="story-title">${t('They’ve never met.','他们素未谋面。')}<em>${t('Their agents have.','他们的 AI 已经认识了。')}</em></h2><p>${t('Zoe needs a launch film. Leo wants a story to shoot. Watch their Personal Agents bring them together, then try it with your own brief.','旧金山的 Zoe 想拍一支发布短片，纽约的 Leo 正在找好故事。看看他们的个人智能体如何牵线，再换成你自己的项目。')}</p><div class="flex">${btn('watch',t('Play the story','看他们如何合作'),'play')}${btn('heroCopy',offline?t('Try your own','换成我的项目'):t('Match with a guest','邀请伙伴配对'),'next','textlink')}</div>${offline||localDesk?`<div class="solo">${privateLink()}</div>`:''}</div><a class="screening" href="https://meet-production-2dfd5451.up.railway.app/watch/talk" target="_blank" rel="noopener noreferrer"><div class="hero-art" aria-hidden="true">${$('#art').innerHTML}</div><span class="film-link">${icon('play')}${t('Watch film','看短片')} <time datetime="PT30S">0:30</time></span></a></section>
  <section id="flow" class="section flow"><div class="heading"><h2>${t('Try a room','体验协作房间')}</h2><div class="tabs">${[0,1,2].map((i)=>btn('tab'+i,sample(i).label,['people','brief','cal'][i],'tab',`aria-pressed="${i===example}"`)).join('')}</div></div>
  <div class="layout"><div class="panel" id="replay"><div class="heading"><h3>${esc(s.template.title)}</h3>${pill(t('Scripted example','脚本演示'),'gold')}</div><div class="progress">${[1,2,3,4].map(()=>'<i class="on"></i>').join('')}</div><div id="story">${storyLines(s).join('')}</div><hr class="rule"><div class="line">${btn('replay',t('Replay','重播'),'refresh','textlink compact')}${btn('try',t('Run this example','试跑这个示例'),'next','btn small')}</div></div><aside>${recipe(s.template)}<div class="pad">${hint(t('Each copy starts empty. Messages, contacts and access stay behind.','仅复制角色、步骤和确认规则，不复制聊天、联系人或授权。'))}</div></aside></div></section>`
+ initLab()
 }
 function storyLines(s){
  return [entry('owner',s.owner,t('Brief','任务'),s.brief),entry('a',s.template.roleA,t('Agent · First pass','智能体 · 初稿'),s.a),entry('b',s.template.roleB,t('Agent · Handoff','智能体 · 接手'),s.b),entry('guest',s.guest,t('Response','回应'),s.end)]
@@ -568,7 +854,7 @@ function fillDemo(){
  const r=current,q=r.template,slot=r.stage
  const presets=[0,1,2].map(i=>sample(i))
  const selected=presets.find(s=>s.brief===r.brief&&JSON.stringify(safeTemplate(s.template))===JSON.stringify(safeTemplate(q)))
- const text=selected&&(slot==='a'||r.a.endsWith(selected.a))?selected[slot]:slot==='a'?t(`Goal: ${q.goal}\nStarting material: ${r.brief||q.goal}\nOpen question for ${q.roleB}: What is the smallest test we can run?`,`目标：${q.goal}\n已知材料：${r.brief||q.goal}\n交给${q.roleB}的问题：我们能做的最小测试是什么？`):t(`Based on “${r.a.slice(0,180)}”\n1. ${r.owner} prepares ${q.deliverable}.\n2. ${r.guest||'The reviewer'} checks it against the brief.\n3. Record the decision before taking action.`,`根据“${r.a.slice(0,180)}”\n1. 由${r.owner}准备${q.deliverable}。\n2. 由${r.guest||'审核人'}对照需求检查。\n3. 执行前先确认。`)
+ const text=pitchDraft(r)??(selected&&(slot==='a'||r.a.endsWith(selected.a))?selected[slot]:slot==='a'?t(`Goal: ${q.goal}\nStarting material: ${r.brief||q.goal}\nOpen question for ${q.roleB}: What is the smallest test we can run?`,`目标：${q.goal}\n已知材料：${r.brief||q.goal}\n交给${q.roleB}的问题：我们能做的最小测试是什么？`):t(`Based on “${r.a.slice(0,180)}”\n1. ${r.owner} prepares ${q.deliverable}.\n2. ${r.guest||'The reviewer'} checks it against the brief.\n3. Record the decision before taking action.`,`根据“${r.a.slice(0,180)}”\n1. 由${r.owner}准备${q.deliverable}。\n2. 由${r.guest||'审核人'}对照需求检查。\n3. 执行前先确认。`))
  const el=$('#reply textarea')
  el.value=(t('[Scripted demo] ','[模拟示例] ')+text).slice(0,4000);el.focus()
 }
@@ -908,6 +1194,7 @@ function quietChat(r){
 async function handle(b){
  const k=b.dataset.act,i=+b.dataset.i
  if(k==='close')return modal.close()
+ if(k.startsWith('lab'))return labHandle(k,b)
  if(k.startsWith('desk'))return deskHandle(k,i)
  if(k==='fit')return openCard()
  if(k==='withdrawFit'){
@@ -1003,9 +1290,15 @@ async function route(){
  nav();app.innerHTML='';window.scrollTo(0,0)
  try{
   if(!hash&&embedded)return publicPage(embedded)
+  if(page==='demo')return openReplay(hash)
+  if(lab.replay){lab.replay=null;lab.line=null;lab.mode='relay';lab.n=0}
   if(page==='private')return await openDesk(rev)
   if(page==='mine')return myRooms()
   if(!hash||page==='home')return explore()
+  if(page==='partners'||page==='examples'){
+   if(page==='examples'&&['0','1','2'].includes(id))example=Number(id)
+   explore();$(page==='partners'?'#partners':'#flow').scrollIntoView();return
+  }
   if(page==='room'&&validId(id)){
    const rec=get('index',{})[id]
    if(!rec||!validId(rec.id))throw Error(t('Open this private room in the browser where you joined it.','请用加入时的浏览器打开此私密房间。'))

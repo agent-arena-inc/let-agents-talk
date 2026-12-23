@@ -74,6 +74,20 @@ class RoomFixture(unittest.TestCase):
 
 
 class RoomTest(RoomFixture):
+    def test_server_enables_live_rooms_only_on_served_copy(self):
+        marker = b'<meta name="room-server" content="1">'
+        static = (Path(__file__).resolve().parents[1] / "index.html").read_bytes()
+        self.assertNotIn(marker, static)
+        for path in ("/", "/index.html"):
+            conn = http.client.HTTPConnection(*self.http.server_address, timeout=5)
+            try:
+                conn.request("GET", path)
+                response = conn.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.read(), static.replace(b"<head>", b"<head>" + marker, 1))
+            finally:
+                conn.close()
+
     def test_two_people_and_revocable_result(self):
         url, key = self.url, self.key
         self.assertEqual(self.api("health"), {"ok": True})
